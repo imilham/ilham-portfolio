@@ -4,6 +4,7 @@ import 'package:jaspr_router/jaspr_router.dart';
 
 import 'data/portfolio_data.dart';
 import 'pages/home.dart';
+import 'pages/projects.dart';
 import 'pages/blog.dart';
 import 'pages/blog_post.dart';
 import 'pages/privacy.dart';
@@ -25,6 +26,11 @@ class App extends StatelessComponent {
             title:
                 'Mohamed Ilham | Senior Mobile Engineer & Flutter Specialist',
             builder: (context, state) => const Home(),
+          ),
+          Route(
+            path: '/projects',
+            title: 'Projects | Mohamed Ilham',
+            builder: (context, state) => const ProjectsPage(),
           ),
           Route(
             path: '/blog',
