@@ -20,9 +20,9 @@ class ProjectsSection extends StatelessComponent {
 
     return section(
       id: 'projects',
-      classes: 'py-24 px-6 bg-transparent border-t border-[#1A1A22]/60',
+      classes: 'py-20 px-6 bg-transparent border-t border-[#1A1A22]/60',
       [
-        div(classes: 'max-w-7xl mx-auto space-y-16', [
+        div(classes: 'max-w-7xl mx-auto space-y-12', [
           // Header
           div(classes: 'space-y-3', [
             span(
@@ -59,12 +59,12 @@ class ProjectsSection extends StatelessComponent {
 
   String _gridClasses(int count) {
     if (count == 1) {
-      return 'grid grid-cols-1 max-w-2xl mx-auto gap-8';
+      return 'grid grid-cols-1 max-w-xl gap-6';
     }
     if (count == 2 || count == 4) {
-      return 'grid grid-cols-1 md:grid-cols-2 gap-8';
+      return 'grid grid-cols-1 md:grid-cols-2 gap-6';
     }
-    return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8';
+    return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
   }
 
   String _normalizeUrl(String url) {
@@ -76,77 +76,68 @@ class ProjectsSection extends StatelessComponent {
     return 'https://$trimmed';
   }
 
+  String _extractHost(String url) {
+    if (url.isEmpty) return '';
+    final host = Uri.tryParse(url)?.host ?? '';
+    return host.startsWith('www.') ? host.substring(4) : host;
+  }
+
   Component _projectCard(Project project) {
-    final imageUrl = getDriveViewUrl(project.image, width: 900);
+    final imageUrl = getDriveViewUrl(project.image, width: 320);
     final liveUrl = _normalizeUrl(project.liveUrl);
     final githubUrl = _normalizeUrl(project.githubUrl);
+    final hostLabel = _extractHost(liveUrl);
     final initial =
         project.title.trim().isNotEmpty ? project.title.trim()[0].toUpperCase() : 'P';
 
     return div(
       classes:
-          'relative flex flex-col rounded-2xl bg-[#0D0D12]/90 backdrop-blur-md border border-white/[0.08] overflow-hidden hover:border-[#AB4AFF]/50 hover:shadow-[0_0_40px_-10px_rgba(171,74,255,0.28)] hover:-translate-y-1 transition-all duration-300 group',
+          'relative flex flex-col justify-between gap-5 p-5 sm:p-6 rounded-2xl bg-[#111116]/90 backdrop-blur-md border border-[#1E1E28] hover:border-[#AB4AFF]/50 hover:shadow-[0_0_30px_-10px_rgba(171,74,255,0.25)] transition-all duration-300 group',
       [
-        // Studio Media Stage (Ambient blurred backdrop + crisp uncropped foreground)
-        div(
-          classes:
-              'relative h-56 sm:h-64 w-full overflow-hidden bg-[#09090D] border-b border-white/[0.06] flex items-center justify-center',
-          [
-            if (imageUrl.isNotEmpty) ...[
-              // Soft ambient color bleed from project artwork
-              img(
-                src: imageUrl,
-                alt: '',
-                classes:
-                    'absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-35 saturate-150 pointer-events-none select-none',
-                attributes: {
-                  'aria-hidden': 'true',
-                  'loading': 'lazy',
-                  'decoding': 'async',
-                  'referrerpolicy': 'no-referrer',
-                },
-              ),
-              // Subtle vignette so edges blend into card
+        div(classes: 'space-y-4', [
+          // Compact Top Row: App Icon + Title + Featured Pill
+          div(classes: 'flex items-start justify-between gap-3', [
+            div(classes: 'flex items-center gap-3.5 min-w-0', [
               div(
                 classes:
-                    'absolute inset-0 bg-gradient-to-t from-[#0D0D12] via-[#0D0D12]/20 to-black/20 pointer-events-none',
-                [],
-              ),
-              // Uncropped crisp foreground artwork / app logo
-              div(
-                classes:
-                    'relative z-10 w-full h-full p-5 sm:p-6 flex items-center justify-center',
+                    'w-14 h-14 rounded-xl bg-[#09090D] border border-white/[0.08] overflow-hidden shrink-0 flex items-center justify-center p-1.5',
                 [
-                  img(
-                    src: imageUrl,
-                    alt: project.title,
-                    classes:
-                        'max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl group-hover:scale-[1.04] transition-transform duration-500',
-                    attributes: {
-                      'loading': 'lazy',
-                      'decoding': 'async',
-                      'referrerpolicy': 'no-referrer',
-                    },
-                  ),
+                  if (imageUrl.isNotEmpty)
+                    img(
+                      src: imageUrl,
+                      alt: project.title,
+                      classes:
+                          'w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300',
+                      attributes: {
+                        'loading': 'lazy',
+                        'decoding': 'async',
+                        'referrerpolicy': 'no-referrer',
+                      },
+                    )
+                  else
+                    span(
+                      classes: 'text-lg font-extrabold text-[#AB4AFF]',
+                      [Component.text(initial)],
+                    ),
                 ],
               ),
-            ] else ...[
-              div(
-                classes:
-                    'absolute inset-0 bg-gradient-to-br from-[#AB4AFF]/15 via-[#09090D] to-[#38BDF8]/10',
-                [],
-              ),
-              div(
-                classes:
-                    'relative z-10 w-16 h-16 rounded-2xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center text-2xl font-extrabold text-[#AB4AFF]',
-                [Component.text(initial)],
-              ),
-            ],
-
+              div(classes: 'min-w-0', [
+                h3(
+                  classes:
+                      'text-lg font-bold text-white tracking-tight truncate group-hover:text-[#C084FC] transition-colors',
+                  [Component.text(project.title)],
+                ),
+                if (hostLabel.isNotEmpty)
+                  span(
+                    classes: 'text-xs text-[#8A8A93] truncate block mt-0.5',
+                    [Component.text(hostLabel)],
+                  ),
+              ]),
+            ]),
             if (project.featured)
-              div(
+              span(
                 classes:
-                    'absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-[#0A0A0E]/85 backdrop-blur-md border border-[#AB4AFF]/40 text-[#E9D5FF] shadow-lg',
+                    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#AB4AFF]/10 border border-[#AB4AFF]/30 text-[#D8B4FE] shrink-0',
                 [
                   span(
                     classes: 'w-1.5 h-1.5 rounded-full bg-[#AB4AFF]',
@@ -155,54 +146,46 @@ class ProjectsSection extends StatelessComponent {
                   Component.text('Featured'),
                 ],
               ),
-          ],
-        ),
-
-        // Content
-        div(classes: 'p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6', [
-          div(classes: 'space-y-3.5', [
-            h3(
-              classes:
-                  'text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-[#C084FC] transition-colors',
-              [Component.text(project.title)],
-            ),
-            p(
-              classes: 'text-sm text-[#9E9EA9] leading-relaxed line-clamp-4',
-              [Component.text(project.description)],
-            ),
-            // Tags
-            if (project.tags.isNotEmpty)
-              div(classes: 'flex flex-wrap gap-2 pt-2', [
-                for (var tag in project.tags)
-                  span(
-                    classes:
-                        'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.04] text-[#D4D4DC] border border-white/[0.07] group-hover:border-[#AB4AFF]/20 transition-colors',
-                    [Component.text(tag)],
-                  ),
-              ]),
           ]),
 
-          // Actions
-          if (liveUrl.isNotEmpty || githubUrl.isNotEmpty)
-            div(classes: 'flex flex-wrap items-center gap-3 pt-4 border-t border-white/[0.07]', [
-              if (liveUrl.isNotEmpty)
-                a(
-                  href: liveUrl,
-                  target: Target.blank,
+          // Description
+          p(
+            classes: 'text-sm text-[#9E9EA9] leading-relaxed line-clamp-3',
+            [Component.text(project.description)],
+          ),
+
+          // Tags
+          if (project.tags.isNotEmpty)
+            div(classes: 'flex flex-wrap gap-1.5', [
+              for (var tag in project.tags)
+                span(
                   classes:
-                      'inline-flex items-center gap-1.5 text-xs font-semibold text-white px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#AB4AFF] to-[#8B1FFF] hover:from-[#9732f0] hover:to-[#7812e5] shadow-lg shadow-[#AB4AFF]/20 transition-all',
-                  [Component.text('View Project ↗')],
-                ),
-              if (githubUrl.isNotEmpty)
-                a(
-                  href: githubUrl,
-                  target: Target.blank,
-                  classes:
-                      'inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4DC] hover:text-white px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all',
-                  [Component.text('Source Code')],
+                      'px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.04] text-[#C4C4CC] border border-white/[0.07]',
+                  [Component.text(tag)],
                 ),
             ]),
         ]),
+
+        // Compact Footer Actions
+        if (liveUrl.isNotEmpty || githubUrl.isNotEmpty)
+          div(classes: 'flex flex-wrap items-center gap-2.5 pt-3.5 border-t border-white/[0.06]', [
+            if (liveUrl.isNotEmpty)
+              a(
+                href: liveUrl,
+                target: Target.blank,
+                classes:
+                    'inline-flex items-center gap-1.5 text-xs font-semibold text-white px-3.5 py-1.5 rounded-lg bg-[#AB4AFF] hover:bg-[#9732f0] transition-colors',
+                [Component.text('View Project ↗')],
+              ),
+            if (githubUrl.isNotEmpty)
+              a(
+                href: githubUrl,
+                target: Target.blank,
+                classes:
+                    'inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4DC] hover:text-white px-3.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors',
+                [Component.text('Source Code')],
+              ),
+          ]),
       ],
     );
   }
