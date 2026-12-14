@@ -98,6 +98,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
       if (query.isEmpty) return true;
       return project.title.toLowerCase().contains(query) ||
+          project.associatedWith.toLowerCase().contains(query) ||
           project.description.toLowerCase().contains(query) ||
           project.tags.any((t) => t.toLowerCase().contains(query));
     }).toList();

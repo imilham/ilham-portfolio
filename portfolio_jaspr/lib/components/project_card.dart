@@ -28,6 +28,28 @@ String extractProjectHost(String url) {
   return host.startsWith('www.') ? host.substring(4) : host;
 }
 
+({String association, String description}) resolveProjectDisplay(Project project) {
+  final explicit = project.associatedWith.trim();
+  if (explicit.isNotEmpty) {
+    return (association: explicit, description: project.description.trim());
+  }
+
+  // Backwards-compatible support if "Associated with ..." was written on its own first line
+  final trimmedDesc = project.description.trimLeft();
+  final newlineIdx = trimmedDesc.indexOf('\n');
+  if (newlineIdx > 0) {
+    final firstLine = trimmedDesc.substring(0, newlineIdx).trim();
+    if (firstLine.toLowerCase().startsWith('associated with ')) {
+      final remaining = trimmedDesc.substring(newlineIdx + 1).trimLeft();
+      if (remaining.isNotEmpty) {
+        return (association: firstLine, description: remaining);
+      }
+    }
+  }
+
+  return (association: '', description: project.description);
+}
+
 class ProjectCard extends StatelessComponent {
   final Project project;
   final void Function(Project project) onSelect;
@@ -44,6 +66,7 @@ class ProjectCard extends StatelessComponent {
     final liveUrl = normalizeProjectUrl(project.liveUrl);
     final githubUrl = normalizeProjectUrl(project.githubUrl);
     final hostLabel = extractProjectHost(liveUrl);
+    final display = resolveProjectDisplay(project);
     final initial =
         project.title.trim().isNotEmpty ? project.title.trim()[0].toUpperCase() : 'P';
 
@@ -92,6 +115,18 @@ class ProjectCard extends StatelessComponent {
                     classes: 'text-xs text-[#8A8A93] truncate block mt-0.5',
                     [Component.text(hostLabel)],
                   ),
+                if (display.association.isNotEmpty)
+                  span(
+                    classes:
+                        'inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D8B4FE] mt-1',
+                    [
+                      span(
+                        classes: 'w-1 h-1 rounded-full bg-[#AB4AFF] shrink-0',
+                        [],
+                      ),
+                      Component.text(display.association),
+                    ],
+                  ),
               ]),
             ]),
             if (project.featured)
@@ -110,8 +145,9 @@ class ProjectCard extends StatelessComponent {
 
           // Description
           p(
-            classes: 'text-sm text-[#9E9EA9] leading-relaxed line-clamp-3',
-            [Component.text(project.description)],
+            classes:
+                'text-sm text-[#9E9EA9] leading-relaxed line-clamp-3 whitespace-pre-line',
+            [Component.text(display.description)],
           ),
 
           // Tags
@@ -179,6 +215,7 @@ class ProjectDetailModal extends StatelessComponent {
     final liveUrl = normalizeProjectUrl(project.liveUrl);
     final githubUrl = normalizeProjectUrl(project.githubUrl);
     final hostLabel = extractProjectHost(liveUrl);
+    final display = resolveProjectDisplay(project);
     final initial =
         project.title.trim().isNotEmpty ? project.title.trim()[0].toUpperCase() : 'P';
 
@@ -255,6 +292,18 @@ class ProjectDetailModal extends StatelessComponent {
                     classes: 'text-xs sm:text-sm text-[#AB4AFF] font-medium',
                     [Component.text(hostLabel)],
                   ),
+                if (display.association.isNotEmpty)
+                  div(
+                    classes:
+                        'inline-flex items-center gap-1.5 text-xs font-medium text-[#D8B4FE] pt-0.5',
+                    [
+                      span(
+                        classes: 'w-1.5 h-1.5 rounded-full bg-[#AB4AFF] shrink-0',
+                        [],
+                      ),
+                      Component.text(display.association),
+                    ],
+                  ),
               ]),
             ]),
 
@@ -268,7 +317,7 @@ class ProjectDetailModal extends StatelessComponent {
               p(
                 classes:
                     'text-sm sm:text-base text-[#D4D4DC] leading-relaxed whitespace-pre-line',
-                [Component.text(project.description)],
+                [Component.text(display.description)],
               ),
             ]),
 

@@ -1,6 +1,7 @@
 class Project {
   final String id;
   final String title;
+  final String associatedWith;
   final String description;
   final List<String> tags;
   final String liveUrl;
@@ -11,6 +12,7 @@ class Project {
   const Project({
     required this.id,
     required this.title,
+    this.associatedWith = '',
     required this.description,
     required this.tags,
     required this.liveUrl,
@@ -23,6 +25,7 @@ class Project {
     return Project(
       id: json['id'] as String? ?? '',
       title: json['title'] as String? ?? '',
+      associatedWith: json['associatedWith'] as String? ?? '',
       description: json['description'] as String? ?? '',
       tags: (json['tags'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
       liveUrl: json['liveUrl'] as String? ?? '',
@@ -35,6 +38,7 @@ class Project {
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
+        'associatedWith': associatedWith,
         'description': description,
         'tags': tags,
         'liveUrl': liveUrl,
@@ -46,6 +50,7 @@ class Project {
   Project copyWith({
     String? id,
     String? title,
+    String? associatedWith,
     String? description,
     List<String>? tags,
     String? liveUrl,
@@ -56,6 +61,7 @@ class Project {
     return Project(
       id: id ?? this.id,
       title: title ?? this.title,
+      associatedWith: associatedWith ?? this.associatedWith,
       description: description ?? this.description,
       tags: tags ?? this.tags,
       liveUrl: liveUrl ?? this.liveUrl,

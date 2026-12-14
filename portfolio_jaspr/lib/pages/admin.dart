@@ -320,6 +320,7 @@ class _AdminPageState extends State<AdminPage> {
     final item = Project(
       id: newId,
       title: 'New Project',
+      associatedWith: '',
       description: 'High-performance mobile application.',
       tags: ['Flutter', 'Dart'],
       liveUrl: 'https://',
@@ -1175,6 +1176,15 @@ class _AdminPageState extends State<AdminPage> {
                 value: _data.projects[i].title,
                 onInput: (v) => _updateProject(i, (prof) => prof.copyWith(title: v)),
                 classes: _inputClass,
+              ),
+            ),
+            _buildField(
+              'Associated With / Company (Optional)',
+              input<String>(
+                value: _data.projects[i].associatedWith,
+                onInput: (v) => _updateProject(i, (prof) => prof.copyWith(associatedWith: v)),
+                classes: _inputClass,
+                attributes: {'placeholder': 'e.g. Associated with Elegant Media'},
               ),
             ),
             _buildField(
