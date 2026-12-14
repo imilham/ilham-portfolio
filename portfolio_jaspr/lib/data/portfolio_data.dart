@@ -82,8 +82,7 @@ Flutter is designed to avoid breaking existing apps. If a plugin does not suppor
 - Test your CI/CD pipeline after migration
 ''',
       tags: ['Flutter', 'iOSDevelopment', 'SwiftPM', 'SwiftPackageManager', 'MobileDevelopment'],
-      coverImage:
-          'https://media.licdn.com/dms/image/v2/D4D22AQGRmGRkI_jnsA/feedshare-shrink_1280/B4DZ66mLGjJAAM-/0/1781247030146?e=1782950400&v=beta&t=NsTFwA2T9dt4bMd7j_RrvPlibW908A2hw-QKIA-NYXQ',
+      coverImage: '',
       publishedAt: '2026-06-13',
       published: true,
     ),

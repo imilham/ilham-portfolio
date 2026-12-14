@@ -293,12 +293,16 @@ class FirebaseService {
         .map((c) => c.toString())
         .toList();
 
+    final rawEmail = profileMap['email']?.toString().trim() ?? '';
+    final resolvedEmail =
+        rawEmail.isNotEmpty ? rawEmail : defaultSiteData.profile.email;
+
     final profile = Profile(
       name: resolvedName,
       tagline: profileMap['tagline']?.toString() ?? defaultSiteData.profile.tagline,
       bio: profileMap['bio']?.toString() ?? defaultSiteData.profile.bio,
       location: profileMap['location']?.toString() ?? defaultSiteData.profile.location,
-      email: profileMap['email']?.toString() ?? defaultSiteData.profile.email,
+      email: resolvedEmail,
       github: profileMap['github']?.toString() ?? defaultSiteData.profile.github,
       linkedin: profileMap['linkedin']?.toString() ?? defaultSiteData.profile.linkedin,
       twitter: profileMap['twitter']?.toString() ?? defaultSiteData.profile.twitter,

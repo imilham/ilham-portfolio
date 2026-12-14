@@ -9,6 +9,10 @@ class ContactSection extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final displayEmail = profile.email.trim().isNotEmpty
+        ? profile.email.trim()
+        : 'hello@imilham.com';
+
     return section(
       id: 'contact',
       classes: 'py-24 px-6 bg-transparent border-t border-[#1A1A22]/60',
@@ -50,10 +54,10 @@ class ContactSection extends StatelessComponent {
                   [Component.text('Direct Inquiries')],
                 ),
                 a(
-                  href: 'mailto:${profile.email}',
+                  href: 'mailto:$displayEmail',
                   classes:
                       'text-xl sm:text-2xl font-bold text-white hover:text-[#AB4AFF] transition-colors',
-                  [Component.text(profile.email.isNotEmpty ? profile.email : 'hello@imilham.com')],
+                  [Component.text(displayEmail)],
                 ),
               ]),
 

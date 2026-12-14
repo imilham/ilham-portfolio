@@ -38,6 +38,11 @@ class App extends StatelessComponent {
             builder: (context, state) => const Blog(),
           ),
           Route(
+            path: '/blog/read',
+            title: 'Article | Mohamed Ilham',
+            builder: (context, state) => const BlogPostPage(slug: ''),
+          ),
+          Route(
             path: '/privacy',
             title: 'Privacy Policy | Mohamed Ilham',
             builder: (context, state) => const PrivacyPage(),

@@ -5,6 +5,7 @@ import 'package:jaspr_router/jaspr_router.dart';
 import 'package:universal_web/web.dart' as web;
 
 import '../core/services/firebase_service.dart';
+import '../core/utils/drive_utils.dart';
 import '../data/portfolio_data.dart';
 import '../models/education_experience.dart';
 import '../models/portfolio_items.dart';
@@ -371,6 +372,84 @@ class _AdminPageState extends State<AdminPage> {
   void _deleteGalleryPhoto(int index) {
     final list = List<GalleryPhoto>.from(_data.gallery)..removeAt(index);
     setState(() => _data = _data.copyWith(gallery: list));
+  }
+
+  List<T> _swapListItems<T>(List<T> source, int index, int delta) {
+    final target = index + delta;
+    if (index < 0 || index >= source.length || target < 0 || target >= source.length) {
+      return source;
+    }
+    final list = List<T>.from(source);
+    final item = list.removeAt(index);
+    list.insert(target, item);
+    return list;
+  }
+
+  Component _buildReorderDeleteActions({
+    required int index,
+    required int length,
+    required void Function(int delta) onMove,
+    required void Function() onDelete,
+  }) {
+    return div(classes: 'flex items-center gap-2', [
+      button(
+        [Component.text('↑')],
+        onClick: () => onMove(-1),
+        disabled: index == 0,
+        classes:
+            'px-2 py-1 rounded-lg bg-[#1A1A22] border border-[#2A2A38] text-xs font-bold text-[#C4C4CC] hover:text-white hover:border-[#AB4AFF]/50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors',
+        attributes: {'title': 'Move up'},
+      ),
+      button(
+        [Component.text('↓')],
+        onClick: () => onMove(1),
+        disabled: index >= length - 1,
+        classes:
+            'px-2 py-1 rounded-lg bg-[#1A1A22] border border-[#2A2A38] text-xs font-bold text-[#C4C4CC] hover:text-white hover:border-[#AB4AFF]/50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors',
+        attributes: {'title': 'Move down'},
+      ),
+      button(
+        [Component.text('Delete')],
+        onClick: onDelete,
+        classes:
+            'ml-1 text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+      ),
+    ]);
+  }
+
+  Component _buildImagePreview(
+    String rawUrl, {
+    bool lightBg = false,
+    bool circular = false,
+  }) {
+    final resolved = getDriveViewUrl(rawUrl, width: 240);
+    if (resolved.isEmpty) return div([]);
+    final shape = circular ? 'rounded-full' : 'rounded-xl';
+    final bg = lightBg
+        ? 'bg-white border-white/80'
+        : 'bg-[#09090D] border-[#2A2A38]';
+
+    return div(classes: 'mt-2 flex items-center gap-3', [
+      div(
+        classes:
+            'w-12 h-12 $shape $bg border overflow-hidden shrink-0 flex items-center justify-center p-1',
+        [
+          img(
+            src: resolved,
+            alt: 'Preview',
+            classes: 'w-full h-full ${circular ? "object-cover" : "object-contain"} $shape',
+            attributes: {
+              'loading': 'lazy',
+              'referrerpolicy': 'no-referrer',
+            },
+          ),
+        ],
+      ),
+      span(
+        classes: 'text-[11px] text-[#8A8A93] truncate',
+        [Component.text('Live preview')],
+      ),
+    ]);
   }
 
   // --- Blog Helpers ---
@@ -776,11 +855,14 @@ class _AdminPageState extends State<AdminPage> {
           ),
           _buildField(
             'Hero Photo URL (Drive or CDN)',
-            input<String>(
-              value: profile.heroPhoto,
-              onInput: (v) => _updateProfileField((curr) => curr.copyWith(heroPhoto: v)),
-              classes: _inputClass,
-            ),
+            div([
+              input<String>(
+                value: profile.heroPhoto,
+                onInput: (v) => _updateProfileField((curr) => curr.copyWith(heroPhoto: v)),
+                classes: _inputClass,
+              ),
+              _buildImagePreview(profile.heroPhoto, circular: true),
+            ]),
           ),
           _buildField(
             'GitHub Profile URL',
@@ -795,6 +877,14 @@ class _AdminPageState extends State<AdminPage> {
             input<String>(
               value: profile.linkedin,
               onInput: (v) => _updateProfileField((curr) => curr.copyWith(linkedin: v)),
+              classes: _inputClass,
+            ),
+          ),
+          _buildField(
+            'Twitter / X Profile URL',
+            input<String>(
+              value: profile.twitter,
+              onInput: (v) => _updateProfileField((curr) => curr.copyWith(twitter: v)),
               classes: _inputClass,
             ),
           ),
@@ -1012,11 +1102,15 @@ class _AdminPageState extends State<AdminPage> {
               classes: 'text-xs font-bold text-[#AB4AFF]',
               [Component.text('Education #${i + 1}')],
             ),
-            button(
-              [Component.text('Delete')],
-              onClick: () => _deleteEducation(i),
-              classes:
-                  'text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+            _buildReorderDeleteActions(
+              index: i,
+              length: _data.education.length,
+              onMove: (delta) => setState(
+                () => _data = _data.copyWith(
+                  education: _swapListItems(_data.education, i, delta),
+                ),
+              ),
+              onDelete: () => _deleteEducation(i),
             ),
           ]),
           div(classes: 'grid grid-cols-1 md:grid-cols-2 gap-4', [
@@ -1080,11 +1174,15 @@ class _AdminPageState extends State<AdminPage> {
               classes: 'text-xs font-bold text-[#AB4AFF]',
               [Component.text('Position #${i + 1}')],
             ),
-            button(
-              [Component.text('Delete')],
-              onClick: () => _deleteExperience(i),
-              classes:
-                  'text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+            _buildReorderDeleteActions(
+              index: i,
+              length: _data.experience.length,
+              onMove: (delta) => setState(
+                () => _data = _data.copyWith(
+                  experience: _swapListItems(_data.experience, i, delta),
+                ),
+              ),
+              onDelete: () => _deleteExperience(i),
             ),
           ]),
           div(classes: 'grid grid-cols-1 md:grid-cols-2 gap-4', [
@@ -1162,11 +1260,15 @@ class _AdminPageState extends State<AdminPage> {
               classes: 'text-xs font-bold text-[#AB4AFF]',
               [Component.text('Project #${i + 1}: ${_data.projects[i].title}')],
             ),
-            button(
-              [Component.text('Delete')],
-              onClick: () => _deleteProject(i),
-              classes:
-                  'text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+            _buildReorderDeleteActions(
+              index: i,
+              length: _data.projects.length,
+              onMove: (delta) => setState(
+                () => _data = _data.copyWith(
+                  projects: _swapListItems(_data.projects, i, delta),
+                ),
+              ),
+              onDelete: () => _deleteProject(i),
             ),
           ]),
           div(classes: 'grid grid-cols-1 md:grid-cols-2 gap-4', [
@@ -1189,11 +1291,17 @@ class _AdminPageState extends State<AdminPage> {
             ),
             _buildField(
               'Image URL (Drive or Unsplash)',
-              input<String>(
-                value: _data.projects[i].image,
-                onInput: (v) => _updateProject(i, (prof) => prof.copyWith(image: v)),
-                classes: _inputClass,
-              ),
+              div([
+                input<String>(
+                  value: _data.projects[i].image,
+                  onInput: (v) => _updateProject(i, (prof) => prof.copyWith(image: v)),
+                  classes: _inputClass,
+                ),
+                _buildImagePreview(
+                  _data.projects[i].image,
+                  lightBg: _data.projects[i].lightLogoBg,
+                ),
+              ]),
             ),
             _buildField(
               'Live URL',
@@ -1281,21 +1389,28 @@ class _AdminPageState extends State<AdminPage> {
               classes: 'text-xs font-bold text-[#AB4AFF]',
               [Component.text('Photo #${i + 1}')],
             ),
-            button(
-              [Component.text('Delete')],
-              onClick: () => _deleteGalleryPhoto(i),
-              classes:
-                  'text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+            _buildReorderDeleteActions(
+              index: i,
+              length: _data.gallery.length,
+              onMove: (delta) => setState(
+                () => _data = _data.copyWith(
+                  gallery: _swapListItems(_data.gallery, i, delta),
+                ),
+              ),
+              onDelete: () => _deleteGalleryPhoto(i),
             ),
           ]),
           div(classes: 'grid grid-cols-1 md:grid-cols-2 gap-4', [
             _buildField(
               'Photo URL',
-              input<String>(
-                value: _data.gallery[i].url,
-                onInput: (v) => _updateGalleryPhoto(i, (g) => g.copyWith(url: v)),
-                classes: _inputClass,
-              ),
+              div([
+                input<String>(
+                  value: _data.gallery[i].url,
+                  onInput: (v) => _updateGalleryPhoto(i, (g) => g.copyWith(url: v)),
+                  classes: _inputClass,
+                ),
+                _buildImagePreview(_data.gallery[i].url),
+              ]),
             ),
             _buildField(
               'Category (e.g. Mobile, Tech)',
