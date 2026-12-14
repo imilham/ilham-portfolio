@@ -7,6 +7,8 @@ class Profile {
   final String github;
   final String linkedin;
   final String twitter;
+  final String whatsapp;
+  final String heroSummary;
   final String heroPhoto;
   final String siteTitle;
   final String cvUrl;
@@ -31,6 +33,8 @@ class Profile {
     required this.github,
     required this.linkedin,
     required this.twitter,
+    this.whatsapp = '',
+    this.heroSummary = '',
     required this.heroPhoto,
     required this.siteTitle,
     required this.cvUrl,
@@ -57,6 +61,8 @@ class Profile {
       github: json['github'] as String? ?? '',
       linkedin: json['linkedin'] as String? ?? '',
       twitter: json['twitter'] as String? ?? '',
+      whatsapp: json['whatsapp'] as String? ?? '',
+      heroSummary: json['heroSummary'] as String? ?? '',
       heroPhoto: json['heroPhoto'] as String? ?? '',
       siteTitle: json['siteTitle'] as String? ?? '',
       cvUrl: json['cvUrl'] as String? ?? '',
@@ -80,6 +86,8 @@ class Profile {
         'github': github,
         'linkedin': linkedin,
         'twitter': twitter,
+        'whatsapp': whatsapp,
+        'heroSummary': heroSummary,
         'heroPhoto': heroPhoto,
         'siteTitle': siteTitle,
         'cvUrl': cvUrl,
@@ -99,6 +107,8 @@ class Profile {
     String? github,
     String? linkedin,
     String? twitter,
+    String? whatsapp,
+    String? heroSummary,
     String? heroPhoto,
     String? siteTitle,
     String? cvUrl,
@@ -117,6 +127,8 @@ class Profile {
       github: github ?? this.github,
       linkedin: linkedin ?? this.linkedin,
       twitter: twitter ?? this.twitter,
+      whatsapp: whatsapp ?? this.whatsapp,
+      heroSummary: heroSummary ?? this.heroSummary,
       heroPhoto: heroPhoto ?? this.heroPhoto,
       siteTitle: siteTitle ?? this.siteTitle,
       cvUrl: cvUrl ?? this.cvUrl,

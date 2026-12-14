@@ -888,10 +888,27 @@ class _AdminPageState extends State<AdminPage> {
               classes: _inputClass,
             ),
           ),
-        ]),
-        div(classes: 'mt-4', [
           _buildField(
-            'Professional Biography',
+            'WhatsApp Number (Optional)',
+            input<String>(
+              value: profile.whatsapp,
+              onInput: (v) => _updateProfileField((curr) => curr.copyWith(whatsapp: v)),
+              classes: _inputClass,
+              attributes: {'placeholder': 'e.g. 94771234567 (leave blank to hide)'},
+            ),
+          ),
+        ]),
+        div(classes: 'mt-4 space-y-4', [
+          _buildField(
+            'Hero Intro Summary',
+            textarea(
+              [Component.text(profile.heroSummary)],
+              onInput: (v) => _updateProfileField((curr) => curr.copyWith(heroSummary: v)),
+              classes: '$_inputClass min-h-[75px] resize-y',
+            ),
+          ),
+          _buildField(
+            'Professional Biography (About Section)',
             textarea(
               [Component.text(profile.bio)],
               onInput: (v) => _updateProfileField((curr) => curr.copyWith(bio: v)),

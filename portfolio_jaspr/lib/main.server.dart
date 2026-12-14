@@ -63,6 +63,8 @@ void main() {
         'name': 'twitter:image',
         'content': 'https://imilham.com/icon-512.png'
       }),
+      // Vercel Web Analytics (privacy-friendly, zero-cookie static site tracking)
+      script(src: '/_vercel/insights/script.js', defer: true),
     ],
     body: const App(),
   ));

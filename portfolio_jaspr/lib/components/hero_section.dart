@@ -56,7 +56,9 @@ class HeroSection extends StatelessComponent {
                       'text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed',
                   [
                     Component.text(
-                      'A Developer based in ${profile.location.isNotEmpty ? profile.location : "Sri Lanka"}, specializing in building exceptional mobile applications, Flutter architectures, and everything in between.',
+                      profile.heroSummary.trim().isNotEmpty
+                          ? profile.heroSummary.trim()
+                          : 'A Developer based in ${profile.location.isNotEmpty ? profile.location : "Sri Lanka"}, specializing in building exceptional mobile applications, Flutter architectures, and everything in between.',
                     ),
                   ],
                 ),

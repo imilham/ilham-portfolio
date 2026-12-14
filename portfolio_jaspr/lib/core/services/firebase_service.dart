@@ -306,6 +306,10 @@ class FirebaseService {
       github: profileMap['github']?.toString() ?? defaultSiteData.profile.github,
       linkedin: profileMap['linkedin']?.toString() ?? defaultSiteData.profile.linkedin,
       twitter: profileMap['twitter']?.toString() ?? defaultSiteData.profile.twitter,
+      whatsapp: profileMap['whatsapp']?.toString() ?? defaultSiteData.profile.whatsapp,
+      heroSummary: (profileMap['heroSummary']?.toString().trim().isNotEmpty ?? false)
+          ? profileMap['heroSummary'].toString()
+          : defaultSiteData.profile.heroSummary,
       heroPhoto: resolvedHeroPhoto.isNotEmpty ? resolvedHeroPhoto : rawHeroPhoto,
       siteTitle: profileMap['siteTitle']?.toString() ?? defaultSiteData.profile.siteTitle,
       cvUrl: resolvedCvUrl.isNotEmpty ? resolvedCvUrl : rawCvUrl,

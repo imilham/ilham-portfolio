@@ -13,6 +13,9 @@ const defaultSiteData = SiteData(
     github: 'https://github.com',
     linkedin: 'https://linkedin.com',
     twitter: 'https://twitter.com',
+    whatsapp: '',
+    heroSummary:
+        'A Developer based in Colombo, Sri Lanka, specializing in building exceptional mobile applications, Flutter architectures, and everything in between.',
     heroPhoto: 'https://drive.google.com/file/d/1Rb0fKjZ3p8nXGwdW85jBJbNVWEDPCK_V/view?usp=sharing',
     siteTitle: 'Mohamed Ilham — Software Engineer',
     cvUrl: 'https://drive.google.com/file/d/1ABa6q4_hV8nqEusknLIdpXfdLTomS9KQ/view?usp=sharing',
