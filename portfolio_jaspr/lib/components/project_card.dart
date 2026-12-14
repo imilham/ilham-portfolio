@@ -23,6 +23,7 @@ String extractProjectHost(String url) => extractHostLabel(url);
     return (association: explicit, description: project.description.trim());
   }
 
+  // Backwards-compatible support if "Associated with ..." was written on its own first line
   final trimmedDesc = project.description.trimLeft();
   final newlineIdx = trimmedDesc.indexOf('\n');
   if (newlineIdx > 0) {
@@ -44,7 +45,7 @@ String projectLogoBoxClasses(Project project, {bool large = false}) {
       : 'w-14 h-14 rounded-xl p-1.5';
   final surfaceClasses = project.lightLogoBg
       ? 'bg-white border border-white/80 shadow-sm'
-      : 'bg-[#09090B] border border-white/[0.1]';
+      : 'bg-[#09090D] border border-white/[0.08]';
   return '$sizeClasses $surfaceClasses overflow-hidden shrink-0 flex items-center justify-center';
 }
 
@@ -70,7 +71,7 @@ class ProjectCard extends StatelessComponent {
 
     return div(
       classes:
-          'relative flex flex-col justify-between gap-5 p-5 sm:p-6 rounded-2xl bg-[#111115] border border-white/[0.08] hover:border-[#38BDF8]/45 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.65)] transition-colors duration-200 group cursor-pointer',
+          'relative flex flex-col justify-between gap-5 p-5 sm:p-6 rounded-2xl bg-[#111116]/90 backdrop-blur-md border border-[#1E1E28] hover:border-[#AB4AFF]/50 hover:shadow-[0_0_30px_-10px_rgba(171,74,255,0.25)] transition-all duration-300 group cursor-pointer',
       events: {
         'click': (_) => onSelect(project),
       },
@@ -96,7 +97,7 @@ class ProjectCard extends StatelessComponent {
                     )
                   else
                     span(
-                      classes: 'font-display text-lg font-bold text-[#38BDF8]',
+                      classes: 'text-lg font-extrabold text-[#AB4AFF]',
                       [Component.text(initial)],
                     ),
                 ],
@@ -104,21 +105,21 @@ class ProjectCard extends StatelessComponent {
               div(classes: 'min-w-0', [
                 h3(
                   classes:
-                      'font-display text-lg font-bold text-[#FAFAFA] tracking-tight truncate group-hover:text-[#38BDF8] transition-colors',
+                      'text-lg font-bold text-white tracking-tight truncate group-hover:text-[#C084FC] transition-colors',
                   [Component.text(project.title)],
                 ),
                 if (hostLabel.isNotEmpty)
                   span(
-                    classes: 'font-mono text-xs text-[#A1A1AA] truncate block mt-0.5',
+                    classes: 'text-xs text-[#8A8A93] truncate block mt-0.5',
                     [Component.text(hostLabel)],
                   ),
                 if (display.association.isNotEmpty)
                   span(
                     classes:
-                        'inline-flex items-center gap-1.5 text-[11px] font-medium text-[#7DD3FC] mt-1',
+                        'inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D8B4FE] mt-1',
                     [
                       span(
-                        classes: 'w-1 h-1 rounded-full bg-[#38BDF8] shrink-0',
+                        classes: 'w-1 h-1 rounded-full bg-[#AB4AFF] shrink-0',
                         [],
                       ),
                       Component.text(display.association),
@@ -129,10 +130,10 @@ class ProjectCard extends StatelessComponent {
             if (project.featured)
               span(
                 classes:
-                    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#38BDF8]/10 border border-[#38BDF8]/25 text-[#BAE6FD] shrink-0',
+                    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#AB4AFF]/10 border border-[#AB4AFF]/30 text-[#D8B4FE] shrink-0',
                 [
                   span(
-                    classes: 'w-1.5 h-1.5 rounded-full bg-[#38BDF8]',
+                    classes: 'w-1.5 h-1.5 rounded-full bg-[#AB4AFF]',
                     [],
                   ),
                   Component.text('Featured'),
@@ -143,7 +144,7 @@ class ProjectCard extends StatelessComponent {
           // Description
           p(
             classes:
-                'text-sm text-[#B4B4BC] leading-relaxed line-clamp-3 whitespace-pre-line',
+                'text-sm text-[#9E9EA9] leading-relaxed line-clamp-3 whitespace-pre-line',
             [Component.text(display.description)],
           ),
 
@@ -153,7 +154,7 @@ class ProjectCard extends StatelessComponent {
               for (var tag in project.tags)
                 span(
                   classes:
-                      'font-mono px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.04] text-[#D4D4D8] border border-white/[0.08]',
+                      'px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.04] text-[#C4C4CC] border border-white/[0.07]',
                   [Component.text(tag)],
                 ),
             ]),
@@ -162,7 +163,7 @@ class ProjectCard extends StatelessComponent {
         // Compact Footer Actions
         div(
           classes:
-              'flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-white/[0.07]',
+              'flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-white/[0.06]',
           [
             div(classes: 'flex flex-wrap items-center gap-2.5', [
               if (liveUrl.isNotEmpty)
@@ -171,7 +172,7 @@ class ProjectCard extends StatelessComponent {
                   target: Target.blank,
                   events: {'click': (e) => e.stopPropagation()},
                   classes:
-                      'inline-flex items-center gap-1.5 text-xs font-semibold text-white px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors',
+                      'inline-flex items-center gap-1.5 text-xs font-semibold text-white px-3.5 py-1.5 rounded-lg bg-[#AB4AFF] hover:bg-[#9732f0] transition-colors',
                   [Component.text('View Project ↗')],
                 ),
               if (githubUrl.isNotEmpty)
@@ -180,13 +181,13 @@ class ProjectCard extends StatelessComponent {
                   target: Target.blank,
                   events: {'click': (e) => e.stopPropagation()},
                   classes:
-                      'inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4D8] hover:text-white px-3.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors',
+                      'inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4DC] hover:text-white px-3.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors',
                   [Component.text('Source Code')],
                 ),
             ]),
             span(
               classes:
-                  'text-xs font-medium text-[#A1A1AA] group-hover:text-[#38BDF8] transition-colors ml-auto',
+                  'text-xs font-medium text-[#8A8A93] group-hover:text-[#C084FC] transition-colors ml-auto',
               [Component.text('Details →')],
             ),
           ],
@@ -225,7 +226,7 @@ class ProjectDetailModal extends StatelessComponent {
       [
         div(
           classes:
-              'relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111115] border border-white/[0.12] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-6',
+              'relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#111116] border border-[#2A2A38] shadow-[0_0_60px_-15px_rgba(171,74,255,0.4)] p-6 sm:p-8 space-y-6',
           events: {
             'click': (e) => e.stopPropagation(),
           },
@@ -235,10 +236,10 @@ class ProjectDetailModal extends StatelessComponent {
               if (project.featured)
                 span(
                   classes:
-                      'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#38BDF8]/10 border border-[#38BDF8]/25 text-[#BAE6FD]',
+                      'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#AB4AFF]/15 border border-[#AB4AFF]/35 text-[#D8B4FE]',
                   [
                     span(
-                      classes: 'w-1.5 h-1.5 rounded-full bg-[#38BDF8]',
+                      classes: 'w-1.5 h-1.5 rounded-full bg-[#AB4AFF]',
                       [],
                     ),
                     Component.text('Featured Project'),
@@ -247,14 +248,14 @@ class ProjectDetailModal extends StatelessComponent {
               else
                 span(
                   classes:
-                      'text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]',
+                      'text-xs font-semibold uppercase tracking-wider text-[#8A8A93]',
                   [Component.text('Project Overview')],
                 ),
               button(
                 [Component.text('✕')],
                 onClick: onClose,
                 classes:
-                    'w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.1] text-[#D4D4D8] hover:text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer',
+                    'w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-[#C4C4CC] hover:text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer',
                 attributes: {'aria-label': 'Close project details'},
               ),
             ]),
@@ -273,28 +274,28 @@ class ProjectDetailModal extends StatelessComponent {
                     )
                   else
                     span(
-                      classes: 'font-display text-2xl font-bold text-[#38BDF8]',
+                      classes: 'text-2xl font-extrabold text-[#AB4AFF]',
                       [Component.text(initial)],
                     ),
                 ],
               ),
               div(classes: 'min-w-0 space-y-1', [
                 h3(
-                  classes: 'font-display text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight',
+                  classes: 'text-2xl sm:text-3xl font-extrabold text-white tracking-tight',
                   [Component.text(project.title)],
                 ),
                 if (hostLabel.isNotEmpty)
                   div(
-                    classes: 'font-mono text-xs sm:text-sm text-[#38BDF8] font-medium',
+                    classes: 'text-xs sm:text-sm text-[#AB4AFF] font-medium',
                     [Component.text(hostLabel)],
                   ),
                 if (display.association.isNotEmpty)
                   div(
                     classes:
-                        'inline-flex items-center gap-1.5 text-xs font-medium text-[#7DD3FC] pt-0.5',
+                        'inline-flex items-center gap-1.5 text-xs font-medium text-[#D8B4FE] pt-0.5',
                     [
                       span(
-                        classes: 'w-1.5 h-1.5 rounded-full bg-[#38BDF8] shrink-0',
+                        classes: 'w-1.5 h-1.5 rounded-full bg-[#AB4AFF] shrink-0',
                         [],
                       ),
                       Component.text(display.association),
@@ -307,12 +308,12 @@ class ProjectDetailModal extends StatelessComponent {
             div(classes: 'space-y-2', [
               div(
                 classes:
-                    'text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]',
+                    'text-[11px] font-bold uppercase tracking-wider text-[#8A8A93]',
                 [Component.text('About the Project')],
               ),
               p(
                 classes:
-                    'text-sm sm:text-base text-[#D4D4D8] leading-[1.7] whitespace-pre-line',
+                    'text-sm sm:text-base text-[#D4D4DC] leading-relaxed whitespace-pre-line',
                 [Component.text(display.description)],
               ),
             ]),
@@ -322,14 +323,14 @@ class ProjectDetailModal extends StatelessComponent {
               div(classes: 'space-y-2.5', [
                 div(
                   classes:
-                      'text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]',
+                      'text-[11px] font-bold uppercase tracking-wider text-[#8A8A93]',
                   [Component.text('Tech Stack')],
                 ),
                 div(classes: 'flex flex-wrap gap-2', [
                   for (var tag in project.tags)
                     span(
                       classes:
-                          'font-mono px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] text-[#FAFAFA] border border-white/[0.08]',
+                          'px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] text-[#F4F4F6] border border-white/[0.08]',
                       [Component.text(tag)],
                     ),
                 ]),
@@ -346,7 +347,7 @@ class ProjectDetailModal extends StatelessComponent {
                       href: liveUrl,
                       target: Target.blank,
                       classes:
-                          'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)]',
+                          'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#AB4AFF] to-[#8B1FFF] hover:from-[#9732f0] hover:to-[#7812e5] shadow-lg shadow-[#AB4AFF]/25 transition-all',
                       [Component.text('View Live Project ↗')],
                     ),
                   if (githubUrl.isNotEmpty)
@@ -354,7 +355,7 @@ class ProjectDetailModal extends StatelessComponent {
                       href: githubUrl,
                       target: Target.blank,
                       classes:
-                          'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D4D4D8] hover:text-white px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] transition-colors',
+                          'inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D4D4DC] hover:text-white px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] transition-all',
                       [Component.text('Source Code')],
                     ),
                 ]),
@@ -362,7 +363,7 @@ class ProjectDetailModal extends StatelessComponent {
                   [Component.text('Close')],
                   onClick: onClose,
                   classes:
-                      'text-xs font-semibold text-[#A1A1AA] hover:text-white px-4 py-2 rounded-xl border border-white/[0.1] hover:bg-white/[0.05] transition-colors cursor-pointer ml-auto',
+                      'text-xs font-semibold text-[#8A8A93] hover:text-white px-4 py-2 rounded-xl border border-white/[0.08] hover:bg-white/[0.05] transition-colors cursor-pointer ml-auto',
                 ),
               ],
             ),

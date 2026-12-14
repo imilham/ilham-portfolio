@@ -1,23 +1,22 @@
-# Design System — Precision Dark Studio
+# Design System — Deep Space Cosmic Studio
 
-## Visual Direction
-**Precision Dark Studio** with a **Flutter Cobalt & Sky Blue** accent palette. Calm obsidian surfaces (`#09090B` / `#111115`), hairline architectural grid (`48px`), sharp typographic contrast, monochrome `1.5px`-stroke inline SVG icons, and restraint over decorative gradients or neon halos.
+## Visual Direction (Pinned Brand Identity)
+**Deep Space Cosmic Studio**: Obsidian galaxy canvas (`#020204` / `#0A0A0C` / `#121216`) with GPU-accelerated twinkling starfield, stardust motes, shooting meteors, pulsing circular portrait halo, and vibrant **Electric Violet (`#AB4AFF`) + Sky Cyan (`#38BDF8`)** accents.
 
 ## Color Tokens
-- **Canvas Ground:** `#09090B`
-- **Elevated Surface:** `#111115`
-- **Subtle Borders:** `rgba(255, 255, 255, 0.08)` (hover: `rgba(56, 189, 248, 0.45)`)
-- **Primary Text:** `#FAFAFA`
-- **Secondary Text:** `#D4D4D8` / `#B4B4BC`
-- **Muted / Metadata Text:** `#A1A1AA`
-- **Primary Action Fill:** `#2563EB` (`hover: #1D4ED8`, text `#FFFFFF`)
-- **Interactive / Link / Highlight Accent:** `#38BDF8` (light tint badges: `bg-[#38BDF8]/10`, `border-[#38BDF8]/25`, text `#BAE6FD`)
+- **Canvas Ground:** `#020204` / `#0A0A0C`
+- **Card Surface:** `#121216` / `#111116`
+- **Borders:** `#1A1A22` / `#2A2A36`
+- **Primary Text:** `#F4F4F6` / `#FFFFFF`
+- **Muted Text:** `#8A8A93` / `#A1A1AA`
+- **Primary Accent:** `#AB4AFF` (`hover: #9732f0`)
+- **Secondary Highlight:** `#38BDF8`
 
 ## Typography
-- **Display & Headings (`h1`–`h4`):** `Space Grotesk` (tight tracking `-0.03em`, `text-wrap: balance`)
-- **Body & Controls:** `Plus Jakarta Sans` (`16px` floor, `1.7`–`1.75` leading on dark ground, `text-wrap: pretty`, `60ch–65ch` measure)
-- **Technical Metadata, Tags, Dates & Tabular Stats:** `JetBrains Mono` (`tabular-nums`)
+- **Display & Headings (`h1`–`h4`):** `Space Grotesk` (`text-wrap: balance`)
+- **Body & UI:** `Plus Jakarta Sans` (`text-wrap: pretty`)
+- **Code & Technical Tags:** `JetBrains Mono` (`tabular-nums`)
 
-## Craft Standards
-- Zero uppercase heading eyebrows, zero gradient headline text, zero zero-offset neon halos, zero one-sided border bars on boxes, and zero UI emojis.
-- Interactive focus rings (`2px solid #38BDF8`), themed text selection (`#38BDF8` / `#06131F`), and `prefers-reduced-motion` support.
+## Signature Motion & Craft
+- Keep all signature cosmic animations (`.bg-deep-space`, `.star-*`, `.dust-mote-*`, `.shooting-star-*`, `.circular-photo-glow`, and `.anim-letter-in`/`.anim-letter-out`) intact with `prefers-reduced-motion` support.
+- Use consistent `1.5px`-stroke monochrome inline SVGs (`UiIcon`) instead of OS emojis.

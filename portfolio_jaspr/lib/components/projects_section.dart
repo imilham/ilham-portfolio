@@ -30,25 +30,36 @@ class _ProjectsSectionState extends State<ProjectsSection> {
 
     return section(
       id: 'projects',
-      classes: 'py-24 px-6 bg-transparent border-t border-white/[0.08]',
+      classes: 'py-20 px-6 bg-transparent border-t border-[#1A1A22]/60',
       [
         div(classes: 'max-w-7xl mx-auto space-y-12', [
-          // Clean Heading Row (No uppercase eyebrow cliché)
+          // Header Row with "View All Projects" Link
           div(
             classes:
                 'flex flex-col sm:flex-row sm:items-end justify-between gap-6',
             [
               div(classes: 'space-y-3', [
+                span(
+                  classes:
+                      'text-xs font-semibold text-[#AB4AFF] uppercase tracking-wider',
+                  [Component.text('Portfolio Showcase')],
+                ),
                 h2(
                   classes:
-                      'font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#FAFAFA]',
-                  [Component.text('Selected Work')],
+                      'text-3xl sm:text-5xl font-bold tracking-tight text-white',
+                  [
+                    Component.text('Featured '),
+                    span(
+                      classes: 'text-[#AB4AFF]',
+                      [Component.text('Projects')],
+                    ),
+                  ],
                 ),
                 p(
-                  classes: 'text-base sm:text-lg text-[#A1A1AA] max-w-[60ch]',
+                  classes: 'text-base sm:text-lg text-[#8A8A93] max-w-2xl',
                   [
                     Component.text(
-                      'Shipped mobile applications, product architectures, and production systems.',
+                      'A curated collection of mobile applications, web architectures, and open-source contributions.',
                     ),
                   ],
                 ),
@@ -56,9 +67,9 @@ class _ProjectsSectionState extends State<ProjectsSection> {
               Link(
                 to: '/projects',
                 classes:
-                    'inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#E4E4E7] hover:text-white bg-[#111115] hover:bg-[#18181F] border border-white/[0.12] hover:border-[#38BDF8]/50 transition-colors shrink-0',
+                    'inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#E4E4EA] hover:text-white bg-[#111116]/90 hover:bg-[#1A1A24] border border-[#262634] hover:border-[#AB4AFF]/50 transition-all shrink-0',
                 child: Component.text(
-                  'All Projects (${component.projects.length}) →',
+                  'View All Projects (${component.projects.length}) →',
                 ),
               ),
             ],

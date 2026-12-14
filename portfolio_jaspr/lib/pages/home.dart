@@ -68,9 +68,9 @@ class _HomeState extends State<Home> {
   Component build(BuildContext context) {
     return div(
       classes:
-          'min-h-screen bg-[#09090B] text-[#FAFAFA] relative',
+          'min-h-screen bg-[#020204] text-[#F4F4F6] relative selection:bg-[#AB4AFF] selection:text-white',
       [
-        // Precision Studio Grid Background
+        // Living Ambient Animated Canvas
         const AmbientBackground(),
 
         // Foreground Content

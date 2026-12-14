@@ -112,7 +112,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
     return div(
       classes:
-          'min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col justify-between relative',
+          'min-h-screen bg-[#020204] text-[#F4F4F6] flex flex-col justify-between relative selection:bg-[#AB4AFF] selection:text-white',
       [
         const AmbientBackground(),
         div(
@@ -130,7 +130,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                     Link(
                       to: '/',
                       classes:
-                          'inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-[#38BDF8] transition-colors',
+                          'inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-[#AB4AFF] transition-colors',
                       child: Component.text('← Back to Home'),
                     ),
                     div(
@@ -138,13 +138,24 @@ class _ProjectsPageState extends State<ProjectsPage> {
                           'flex flex-col sm:flex-row sm:items-end justify-between gap-4',
                       [
                         div(classes: 'space-y-3 max-w-2xl', [
+                          span(
+                            classes:
+                                'text-xs font-semibold text-[#AB4AFF] uppercase tracking-wider',
+                            [Component.text('Project Archive')],
+                          ),
                           h1(
                             classes:
-                                'font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#FAFAFA]',
-                            [Component.text('Projects')],
+                                'text-4xl sm:text-6xl font-extrabold tracking-tight text-white',
+                            [
+                              Component.text('All '),
+                              span(
+                                classes: 'text-[#AB4AFF]',
+                                [Component.text('Projects')],
+                              ),
+                            ],
                           ),
                           p(
-                            classes: 'text-base sm:text-lg text-[#A1A1AA]',
+                            classes: 'text-base sm:text-lg text-[#8A8A93]',
                             [
                               Component.text(
                                 'Production mobile applications, backend systems, and client engineering builds.',
@@ -155,11 +166,11 @@ class _ProjectsPageState extends State<ProjectsPage> {
                         if (allProjects.isNotEmpty)
                           div(
                             classes:
-                                'font-mono tabular-nums inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-xl bg-[#111115] border border-white/[0.1] text-xs font-medium text-[#D4D4D8]',
+                                'inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-xl bg-[#111116]/90 border border-[#1E1E28] text-xs font-semibold text-[#C4C4CC]',
                             [
                               span(
                                 classes:
-                                    'w-2 h-2 rounded-full bg-[#38BDF8]',
+                                    'w-2 h-2 rounded-full bg-[#AB4AFF]',
                                 [],
                               ),
                               Component.text(
@@ -175,7 +186,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   if (allProjects.isNotEmpty)
                     div(
                       classes:
-                          'p-4 sm:p-5 rounded-2xl bg-[#111115] border border-white/[0.08] space-y-4',
+                          'p-4 sm:p-5 rounded-2xl bg-[#111116]/80 backdrop-blur-md border border-[#1E1E28] space-y-4',
                       [
                         div(classes: 'relative', [
                           input<String>(
@@ -184,7 +195,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                             onInput: (val) =>
                                 setState(() => _searchQuery = val),
                             classes:
-                                'w-full px-4 py-3 bg-[#09090B] border border-white/[0.12] rounded-xl text-sm text-[#FAFAFA] placeholder-[#71717A] focus:border-[#38BDF8] focus:outline-none transition-colors',
+                                'w-full px-4 py-3 bg-[#09090D] border border-[#242432] rounded-xl text-sm text-white placeholder-[#6B6B76] focus:border-[#AB4AFF] focus:outline-none transition-colors',
                             attributes: {
                               'placeholder':
                                   'Search projects by title, stack, or description...',
@@ -200,8 +211,8 @@ class _ProjectsPageState extends State<ProjectsPage> {
                                     setState(() => _selectedTag = tag),
                                 classes: _selectedTag.toLowerCase() ==
                                         tag.toLowerCase()
-                                    ? 'font-mono px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white transition-colors cursor-pointer'
-                                    : 'font-mono px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-[#D4D4D8] border border-white/[0.08] transition-colors cursor-pointer',
+                                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#AB4AFF] text-white shadow-md shadow-[#AB4AFF]/25 transition-all cursor-pointer'
+                                    : 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-white/[0.09] text-[#C4C4CC] border border-white/[0.07] transition-all cursor-pointer',
                               ),
                           ]),
                       ],
@@ -213,21 +224,21 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       for (int i = 0; i < 2; i++)
                         div(
                           classes:
-                              'h-56 rounded-2xl bg-[#111115] border border-white/[0.08] animate-pulse p-6',
+                              'h-56 rounded-2xl bg-[#111116]/80 border border-[#1E1E28] animate-pulse p-6',
                           [],
                         ),
                     ])
                   else if (allProjects.isEmpty)
                     div(
                       classes:
-                          'p-12 rounded-2xl bg-[#111115] border border-white/[0.08] text-center space-y-3',
+                          'p-12 rounded-2xl bg-[#111116]/80 border border-[#1E1E28] text-center space-y-3',
                       [
                         h3(
                           classes: 'text-lg font-bold text-white',
                           [Component.text('No projects published yet')],
                         ),
                         p(
-                          classes: 'text-sm text-[#A1A1AA]',
+                          classes: 'text-sm text-[#8A8A93]',
                           [
                             Component.text(
                               'Projects added in your Admin Console will appear here automatically.',
@@ -239,14 +250,14 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   else if (filteredProjects.isEmpty)
                     div(
                       classes:
-                          'p-12 rounded-2xl bg-[#111115] border border-white/[0.08] text-center space-y-4',
+                          'p-12 rounded-2xl bg-[#111116]/80 border border-[#1E1E28] text-center space-y-4',
                       [
                         h3(
                           classes: 'text-lg font-bold text-white',
                           [Component.text('No matching projects found')],
                         ),
                         p(
-                          classes: 'text-sm text-[#A1A1AA]',
+                          classes: 'text-sm text-[#8A8A93]',
                           [
                             Component.text(
                               'Try clearing your search or selecting a different technology tag.',
@@ -260,7 +271,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                             _selectedTag = 'All';
                           }),
                           classes:
-                              'px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors cursor-pointer',
+                              'px-4 py-2 rounded-xl text-xs font-semibold bg-[#AB4AFF] hover:bg-[#9732f0] text-white transition-colors cursor-pointer',
                         ),
                       ],
                     )

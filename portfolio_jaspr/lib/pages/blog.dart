@@ -74,7 +74,7 @@ class _BlogState extends State<Blog> {
 
     return div(
       classes:
-          'min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col justify-between relative',
+          'min-h-screen bg-[#0A0A0C] text-[#F4F4F6] flex flex-col justify-between relative selection:bg-[#AB4AFF] selection:text-white',
       [
         const AmbientBackground(),
         div(
@@ -87,14 +87,22 @@ class _BlogState extends State<Blog> {
                 classes:
                     'pt-32 pb-24 px-6 max-w-6xl mx-auto space-y-12 w-full',
                 [
-                  // Clean Heading (No eyebrow cliché)
+                  // Header
                   div(classes: 'space-y-4 max-w-2xl', [
+                    span(
+                      classes:
+                          'text-xs font-semibold text-[#AB4AFF] uppercase tracking-wider',
+                      [Component.text('Engineering Thoughts & Case Studies')],
+                    ),
                     h1(
                       classes:
-                          'font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#FAFAFA]',
-                      [Component.text('Articles & Insights')],
+                          'text-4xl sm:text-6xl font-extrabold text-white',
+                      [
+                        Component.text('Articles & '),
+                        span(classes: 'text-[#AB4AFF]', [Component.text('Insights')]),
+                      ],
                     ),
-                    p(classes: 'text-base sm:text-lg text-[#A1A1AA]', [
+                    p(classes: 'text-base sm:text-lg text-[#8A8A93]', [
                       Component.text(
                         'Deep dives into Flutter internals, full-stack Dart architecture, and modern cross-platform engineering.',
                       ),
@@ -104,14 +112,14 @@ class _BlogState extends State<Blog> {
                   if (posts.isEmpty)
                     div(
                       classes:
-                          'p-12 rounded-2xl bg-[#111115] border border-white/[0.08] text-center space-y-2',
+                          'p-12 rounded-2xl bg-[#121216]/80 border border-[#1A1A22] text-center space-y-2',
                       [
                         h3(
                           classes: 'text-lg font-bold text-white',
                           [Component.text('No published articles yet')],
                         ),
                         p(
-                          classes: 'text-sm text-[#A1A1AA]',
+                          classes: 'text-sm text-[#8A8A93]',
                           [
                             Component.text(
                               'Publish articles in the Admin Console to share them here.',
@@ -154,11 +162,11 @@ class _BlogState extends State<Blog> {
 
     return div(
       classes:
-          'flex flex-col rounded-2xl bg-[#111115] border border-white/[0.08] overflow-hidden hover:border-[#38BDF8]/45 transition-colors shadow-[0_12px_32px_-16px_rgba(0,0,0,0.65)] group',
+          'flex flex-col rounded-2xl bg-[#121216]/80 backdrop-blur-md border border-[#1A1A22] overflow-hidden hover:border-[#AB4AFF]/50 transition-all shadow-xl group',
       [
         if (coverUrl.isNotEmpty)
           div(
-            classes: 'h-48 w-full overflow-hidden bg-[#09090B]',
+            classes: 'h-48 w-full overflow-hidden bg-[#1A1A22]',
             [
               img(
                 src: coverUrl,
@@ -179,12 +187,12 @@ class _BlogState extends State<Blog> {
           [
             div(classes: 'space-y-3', [
               div(
-                classes: 'font-mono flex items-center gap-3 text-xs text-[#A1A1AA]',
+                classes: 'flex items-center gap-3 text-xs text-[#8A8A93]',
                 [
                   span([Component.text(post.publishedAt)]),
                   span([Component.text('•')]),
                   span(
-                    classes: 'text-[#38BDF8] font-medium',
+                    classes: 'text-[#AB4AFF] font-medium',
                     [
                       Component.text(
                         post.tags.isNotEmpty ? post.tags.first : 'Article',
@@ -195,23 +203,23 @@ class _BlogState extends State<Blog> {
               ),
               h2(
                 classes:
-                    'font-display text-xl font-bold text-[#FAFAFA] group-hover:text-[#38BDF8] transition-colors',
+                    'text-xl font-bold text-white group-hover:text-[#AB4AFF] transition-colors',
                 [Component.text(post.title)],
               ),
               if (excerpt.isNotEmpty)
                 p(
                   classes:
-                      'text-sm text-[#B4B4BC] leading-relaxed line-clamp-3',
+                      'text-sm text-[#8A8A93] leading-relaxed line-clamp-3',
                   [Component.text(excerpt)],
                 ),
             ]),
             div(
-              classes: 'pt-4 border-t border-white/[0.07]',
+              classes: 'pt-4 border-t border-[#1A1A22]',
               [
                 Link(
                   to: route,
                   classes:
-                      'inline-flex items-center gap-2 text-sm font-semibold text-[#38BDF8] hover:underline',
+                      'inline-flex items-center gap-2 text-sm font-semibold text-[#AB4AFF] hover:underline',
                   child: Component.text('Read full story →'),
                 ),
               ],

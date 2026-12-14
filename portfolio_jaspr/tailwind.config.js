@@ -13,15 +13,14 @@ module.exports = {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        accent: '#2563EB',
-        skyaccent: '#38BDF8',
+        accent: '#AB4AFF',
         dark: {
-          bg: '#09090B',
-          card: '#111115',
-          border: '#1E1E26',
-          text: '#FAFAFA',
-          muted: '#A1A1AA',
-          secondary: '#D4D4D8',
+          bg: '#0A0A0C',
+          card: '#121216',
+          border: '#1A1A22',
+          text: '#F4F4F6',
+          muted: '#8A8A93',
+          secondary: '#C4C4CC',
         }
       },
     },

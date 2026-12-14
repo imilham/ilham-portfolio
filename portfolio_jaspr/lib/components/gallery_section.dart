@@ -38,22 +38,32 @@ class _GallerySectionState extends State<GallerySection> {
 
     return section(
       id: 'gallery',
-      classes: 'py-24 px-6 bg-transparent border-t border-white/[0.08]',
+      classes: 'py-24 px-6 bg-transparent border-t border-[#1A1A22]/60',
       [
-        div(classes: 'max-w-7xl mx-auto space-y-12', [
-          // Clean Heading (No eyebrow cliché)
-          h2(
-            classes:
-                'font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#FAFAFA]',
-            [Component.text('Photo Gallery')],
-          ),
+        div(classes: 'max-w-7xl mx-auto space-y-16', [
+          // Header
+          div(classes: 'space-y-3', [
+            span(
+              classes:
+                  'text-xs font-semibold text-[#AB4AFF] uppercase tracking-wider',
+              [Component.text('Moments & Visuals')],
+            ),
+            h2(
+              classes:
+                  'text-3xl sm:text-5xl font-bold tracking-tight text-white',
+              [
+                Component.text('Photo '),
+                span(classes: 'text-[#AB4AFF]', [Component.text('Gallery')]),
+              ],
+            ),
+          ]),
 
           // Grid
           div(classes: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6', [
             for (int i = 0; i < photos.length; i++)
               div(
                 classes:
-                    'group relative rounded-2xl overflow-hidden bg-[#111115] border border-white/[0.08] hover:border-[#38BDF8]/45 aspect-[4/3] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.65)] cursor-pointer transition-colors',
+                    'group relative rounded-2xl overflow-hidden bg-[#121216] border border-[#1A1A22] hover:border-[#AB4AFF]/50 aspect-[4/3] shadow-lg cursor-pointer transition-colors',
                 events: {
                   'click': (_) => setState(() => _activeIndex = i),
                 },
@@ -71,12 +81,12 @@ class _GallerySectionState extends State<GallerySection> {
                   ),
                   div(
                     classes:
-                        'absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6',
+                        'absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6',
                     [
                       if (photos[i].category.isNotEmpty)
                         span(
                           classes:
-                              'font-mono text-xs font-medium text-[#38BDF8] uppercase tracking-wider',
+                              'text-xs font-bold text-[#AB4AFF] uppercase tracking-wider',
                           [Component.text(photos[i].category)],
                         ),
                       if (photos[i].caption.isNotEmpty)
@@ -102,7 +112,7 @@ class _GallerySectionState extends State<GallerySection> {
             [
               div(
                 classes:
-                    'relative w-full max-w-4xl rounded-2xl bg-[#111115] border border-white/[0.12] shadow-2xl overflow-hidden',
+                    'relative w-full max-w-4xl rounded-3xl bg-[#111116] border border-[#2A2A38] shadow-2xl overflow-hidden',
                 events: {
                   'click': (e) => e.stopPropagation(),
                 },
@@ -116,11 +126,11 @@ class _GallerySectionState extends State<GallerySection> {
                         if (activePhoto.category.isNotEmpty)
                           span(
                             classes:
-                                'font-mono px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#38BDF8]/10 border border-[#38BDF8]/25 text-[#BAE6FD] shrink-0',
+                                'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#AB4AFF]/15 border border-[#AB4AFF]/35 text-[#D8B4FE] shrink-0',
                             [Component.text(activePhoto.category)],
                           ),
                         span(
-                          classes: 'font-mono tabular-nums text-xs text-[#A1A1AA]',
+                          classes: 'text-xs text-[#8A8A93]',
                           [Component.text('${activeIdx + 1} / ${photos.length}')],
                         ),
                       ]),
@@ -137,7 +147,7 @@ class _GallerySectionState extends State<GallerySection> {
                   // High-Res Image View
                   div(
                     classes:
-                        'bg-[#070709] flex items-center justify-center max-h-[70vh] overflow-hidden',
+                        'bg-[#07070A] flex items-center justify-center max-h-[70vh] overflow-hidden',
                     [
                       img(
                         src: getDriveViewUrl(activePhoto.url, width: 1400),
@@ -169,13 +179,13 @@ class _GallerySectionState extends State<GallerySection> {
                             [Component.text('← Prev')],
                             onClick: () => _stepPhoto(-1),
                             classes:
-                                'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/[0.1] cursor-pointer transition-colors',
+                                'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/[0.08] cursor-pointer transition-colors',
                           ),
                           button(
                             [Component.text('Next →')],
                             onClick: () => _stepPhoto(1),
                             classes:
-                                'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white cursor-pointer transition-colors',
+                                'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#AB4AFF] hover:bg-[#9732f0] text-white cursor-pointer transition-colors',
                           ),
                         ]),
                     ],

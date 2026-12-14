@@ -11,107 +11,128 @@ class HeroSection extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    // Resolve Firebase / Google Drive profile image using drive_utils
     final resolvedPhoto = getDriveViewUrl(profile.heroPhoto);
     final photoUrl = resolvedPhoto.isNotEmpty
         ? resolvedPhoto
         : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&auto=format&fit=crop&q=80';
 
     final cvViewUrl = getDriveExternalViewUrl(profile.cvUrl);
-    final summaryText = profile.heroSummary.trim().isNotEmpty
-        ? profile.heroSummary.trim()
-        : 'A Developer based in ${profile.location.isNotEmpty ? profile.location : "Sri Lanka"}, specializing in building exceptional mobile applications, Flutter architectures, and everything in between.';
 
     return section(
       classes:
-          'relative min-h-[88vh] flex items-center justify-center px-6 pt-28 pb-16 bg-transparent',
+          'relative min-h-[92vh] flex items-center justify-center px-6 pt-24 pb-16 bg-transparent overflow-hidden',
       [
         div(classes: 'max-w-7xl mx-auto w-full relative z-10', [
           div(
             classes:
-                'grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center',
+                'grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center',
             [
-              // Left Column: Typographic Hierarchy & Actions
+              // Left Column: Intro & Bio
               div(classes: 'lg:col-span-7 space-y-7', [
                 div(classes: 'space-y-3', [
-                  p(
-                    classes: 'text-base sm:text-lg font-medium text-[#A1A1AA]',
+                  // "Hello, I'm" Gradient Heading (Matching Supun Sathsara reference)
+                  h2(
+                    classes:
+                        'text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-[#AB4AFF] via-[#C084FC] to-[#38BDF8] bg-clip-text text-transparent',
                     [Component.text("Hello, I'm")],
                   ),
+                  // Name in large bold white
                   h1(
                     classes:
-                        'font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-[#FAFAFA] tracking-[-0.035em] leading-[1.04]',
+                        'text-5xl sm:text-7xl font-extrabold text-white tracking-tight leading-none',
                     [Component.text(profile.name)],
                   ),
+                  // Subtitle / Specialization with Animated Letter Carousel
                   AnimatedRotatingTitle(
                     titles: profile.carouselTexts,
                     fallbackTagline: profile.tagline,
                   ),
                 ]),
 
-                // Hero Intro Summary (comfortable 60ch reading measure)
+                // Bio Paragraph
                 p(
                   classes:
-                      'text-base sm:text-lg text-[#B4B4BC] max-w-[60ch] leading-[1.7]',
-                  [Component.text(summaryText)],
+                      'text-base sm:text-lg text-[#A1A1AA] max-w-xl leading-relaxed',
+                  [
+                    Component.text(
+                      profile.heroSummary.trim().isNotEmpty
+                          ? profile.heroSummary.trim()
+                          : 'A Developer based in ${profile.location.isNotEmpty ? profile.location : "Sri Lanka"}, specializing in building exceptional mobile applications, Flutter architectures, and everything in between.',
+                    ),
+                  ],
                 ),
 
-                // Primary & Secondary Actions
-                div(classes: 'flex flex-wrap items-center gap-3.5 pt-1', [
+                // Pill Action Buttons (Matching Screenshot)
+                div(classes: 'flex flex-wrap items-center gap-4 pt-2', [
+                  // "Hire Me" Pill Button
                   a(
                     href: '/#contact',
                     classes:
-                        'inline-flex items-center justify-center px-7 py-3 rounded-xl font-semibold text-sm text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-[0_10px_24px_-6px_rgba(37,99,235,0.45)]',
+                        'inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#AB4AFF] to-[#8B1FFF] hover:from-[#9732f0] hover:to-[#7812e5] transition-all duration-300 shadow-xl shadow-[#AB4AFF]/30 hover:shadow-2xl hover:shadow-[#AB4AFF]/50 hover:scale-105',
                     [Component.text('Hire Me')],
                   ),
+
+                  // "Download CV" Pill Button with Glowing Border (Opens Google Drive View & Download in New Tab)
                   a(
                     href: cvViewUrl.isNotEmpty ? cvViewUrl : '/#projects',
                     target: cvViewUrl.isNotEmpty ? Target.blank : Target.self,
                     classes:
-                        'inline-flex items-center justify-center px-7 py-3 rounded-xl font-semibold text-sm text-[#FAFAFA] bg-[#111115] border border-white/[0.14] hover:border-[#38BDF8]/60 hover:bg-[#17171D] transition-colors cursor-pointer',
-                    [Component.text('Download CV')],
+                        'inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#0A0A0E]/80 border-2 border-[#38BDF8]/60 hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 hover:shadow-lg hover:shadow-[#38BDF8]/25 transition-all duration-300 hover:scale-105 cursor-pointer',
+                    [
+                      Component.text('Download CV'),
+                    ],
                   ),
                 ]),
 
-                // Restrained Tabular Metadata Strip
-                if (profile.stats.isNotEmpty)
-                  div(
-                    classes:
-                        'flex flex-wrap items-center gap-x-8 gap-y-4 pt-6 border-t border-white/[0.08]',
-                    [
-                      for (var stat in profile.stats)
-                        div(classes: 'flex items-baseline gap-2.5', [
-                          span(
-                            classes:
-                                'font-mono tabular-nums text-xl sm:text-2xl font-bold text-[#FAFAFA]',
-                            [Component.text(stat.value)],
-                          ),
-                          span(
-                            classes: 'text-xs font-medium text-[#A1A1AA]',
-                            [Component.text(stat.label)],
-                          ),
-                        ]),
-                    ],
-                  ),
+                // Stats row
+                div(
+                  classes:
+                      'grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg',
+                  [
+                    for (var stat in profile.stats)
+                      div(classes: 'space-y-1', [
+                        div(
+                          classes:
+                              'font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#AB4AFF]',
+                          [Component.text(stat.value)],
+                        ),
+                        div(
+                          classes: 'text-xs font-medium text-[#A1A1AA]',
+                          [Component.text(stat.label)],
+                        ),
+                      ]),
+                  ],
+                ),
               ]),
 
-              // Right Column: Crisp Studio Portrait Frame (No artificial blur halo)
+              // Right Column: Big Circular Profile Image with Purple Glow Halo (Matching Reference)
               div(
                 classes:
-                    'lg:col-span-5 flex justify-center lg:justify-end',
+                    'lg:col-span-5 flex justify-center lg:justify-end relative',
                 [
+                  // Ambient Purple Glow behind the circle (Subtle, focused halo)
                   div(
                     classes:
-                        'relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[376px] lg:h-[376px] rounded-full p-2 bg-[#111115] border border-white/[0.12] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)] group',
+                        'absolute -inset-4 bg-gradient-to-tr from-[#AB4AFF]/30 via-[#7C3AED]/20 to-transparent rounded-full blur-2xl opacity-50 -z-10',
+                    [],
+                  ),
+
+                  // The Big Circular Image Container
+                  div(
+                    classes:
+                        'relative w-72 h-72 sm:w-88 sm:h-88 lg:w-[410px] lg:h-[410px] rounded-full p-2 bg-gradient-to-b from-[#AB4AFF]/70 via-[#6366F1]/40 to-[#0A0A0E] circular-photo-glow shadow-2xl transition-transform duration-500 hover:scale-[1.02] group',
                     [
+                      // Inner circle with image
                       div(
                         classes:
-                            'w-full h-full rounded-full overflow-hidden bg-[#09090B] ring-1 ring-white/[0.08]',
+                            'w-full h-full rounded-full overflow-hidden bg-[#0F0F14] relative',
                         [
                           img(
                             src: photoUrl,
                             alt: profile.name,
                             classes:
-                                'w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500',
+                                'w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.05] group-hover:scale-105 transition-transform duration-700',
                             attributes: {
                               'loading': 'eager',
                               'decoding': 'async',
