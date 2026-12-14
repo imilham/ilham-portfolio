@@ -35,7 +35,11 @@ class _AdminPageState extends State<AdminPage> {
   // Site Data State
   SiteData _data = defaultSiteData;
   bool _isLoadingData = false;
-  String _activeTab = 'profile'; // profile, resume, education, experience, projects, gallery, blog
+  String _activeTab = 'profile'; // profile, resume, education, experience, projects, gallery, blog, inquiries
+
+  // Inquiries Inbox State
+  List<ContactInquiry> _inquiries = [];
+  bool _isLoadingInquiries = false;
 
   // UI Toast
   String _toastMessage = '';
@@ -62,8 +66,50 @@ class _AdminPageState extends State<AdminPage> {
       if (savedToken != null && savedToken.isNotEmpty) {
         _idToken = savedToken;
         _isAuthenticated = true;
+        _fetchInquiries();
       }
       _fetchLiveFirestoreData();
+    }
+  }
+
+  void _fetchInquiries() async {
+    if (_idToken.isEmpty) return;
+    if (mounted) setState(() => _isLoadingInquiries = true);
+    try {
+      final res = await FirebaseService.fetchInquiries(
+        idToken: _idToken,
+        refreshToken: _refreshToken.isNotEmpty ? _refreshToken : null,
+      );
+      if (res.refreshedToken != null && res.refreshedToken!.isNotEmpty) {
+        _idToken = res.refreshedToken!;
+        if (kIsWeb) {
+          web.window.localStorage.setItem('admin_id_token', _idToken);
+        }
+      }
+      if (mounted) {
+        setState(() {
+          _inquiries = res.items;
+          _isLoadingInquiries = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingInquiries = false);
+    }
+  }
+
+  void _deleteInquiry(int index) async {
+    if (index < 0 || index >= _inquiries.length) return;
+    final target = _inquiries[index];
+    final deleted = await FirebaseService.deleteInquiry(
+      docPath: target.docPath,
+      idToken: _idToken,
+      refreshToken: _refreshToken.isNotEmpty ? _refreshToken : null,
+    );
+    if (deleted && mounted) {
+      setState(() {
+        _inquiries = List<ContactInquiry>.from(_inquiries)..removeAt(index);
+      });
+      _showToast('Inquiry deleted.');
     }
   }
 
@@ -740,6 +786,7 @@ class _AdminPageState extends State<AdminPage> {
                 _buildTabButton('projects', '🚀 Projects'),
                 _buildTabButton('gallery', '🖼️ Gallery'),
                 _buildTabButton('blog', '✍️ Blog Articles'),
+                _buildTabButton('inquiries', '📬 Inquiries'),
               ]),
             ],
           ),
@@ -756,6 +803,7 @@ class _AdminPageState extends State<AdminPage> {
               _buildMobileTabButton('projects', 'Projects'),
               _buildMobileTabButton('gallery', 'Gallery'),
               _buildMobileTabButton('blog', 'Blog'),
+              _buildMobileTabButton('inquiries', 'Inbox'),
             ],
           ),
 
@@ -775,6 +823,7 @@ class _AdminPageState extends State<AdminPage> {
               if (_activeTab == 'projects') _buildProjectsTab(),
               if (_activeTab == 'gallery') _buildGalleryTab(),
               if (_activeTab == 'blog') _buildBlogTab(),
+              if (_activeTab == 'inquiries') _buildInquiriesTab(),
             ],
           ]),
         ]),
@@ -913,6 +962,43 @@ class _AdminPageState extends State<AdminPage> {
               [Component.text(profile.bio)],
               onInput: (v) => _updateProfileField((curr) => curr.copyWith(bio: v)),
               classes: '$_inputClass min-h-[110px] resize-y',
+            ),
+          ),
+        ]),
+      ]),
+
+      // Contact Form & Cloudflare Turnstile Config Card
+      _buildCard([
+        _buildSubTitle('Contact Us Form & Cloudflare Turnstile'),
+        p(
+          classes: 'text-xs text-[#8A8A93] leading-relaxed',
+          [
+            Component.text(
+              'Protect your public Get in Touch form with Cloudflare Turnstile and optionally forward submissions to a Cloudflare Worker, Formspree, or Web3Forms endpoint.',
+            ),
+          ],
+        ),
+        div(classes: 'grid grid-cols-1 md:grid-cols-2 gap-4 mt-2', [
+          _buildField(
+            'Cloudflare Turnstile Site Key',
+            input<String>(
+              value: profile.turnstileSiteKey,
+              onInput: (v) =>
+                  _updateProfileField((curr) => curr.copyWith(turnstileSiteKey: v)),
+              classes: _inputClass,
+              attributes: {'placeholder': '0x4AAAAAAA... (from Cloudflare Dashboard)'},
+            ),
+          ),
+          _buildField(
+            'Contact Webhook / Email Endpoint (Optional)',
+            input<String>(
+              value: profile.contactWebhookUrl,
+              onInput: (v) =>
+                  _updateProfileField((curr) => curr.copyWith(contactWebhookUrl: v)),
+              classes: _inputClass,
+              attributes: {
+                'placeholder': 'https://your-worker.workers.dev or Formspree URL',
+              },
             ),
           ),
         ]),
@@ -1549,6 +1635,87 @@ class _AdminPageState extends State<AdminPage> {
             ),
           ]),
         ]),
+    ]);
+  }
+
+  // =========================================================================
+  // TAB 8: INQUIRIES INBOX
+  // =========================================================================
+  Component _buildInquiriesTab() {
+    return div(classes: 'space-y-6', [
+      div(classes: 'flex items-center justify-between', [
+        _buildSectionHeader('Contact Inquiries (${_inquiries.length})'),
+        button(
+          [Component.text(_isLoadingInquiries ? 'Refreshing...' : '↻ Refresh')],
+          onClick: _fetchInquiries,
+          disabled: _isLoadingInquiries,
+          classes:
+              'px-3 py-1.5 rounded-xl bg-[#1A1A22] border border-[#2A2A38] text-xs font-semibold text-[#AB4AFF] hover:bg-[#AB4AFF] hover:text-white transition-colors cursor-pointer disabled:opacity-50',
+        ),
+      ]),
+      if (_isLoadingInquiries && _inquiries.isEmpty)
+        _buildCard([
+          p(
+            classes: 'text-xs text-[#8A8A93] animate-pulse',
+            [Component.text('Loading contact inquiries from Firestore...')],
+          ),
+        ])
+      else if (_inquiries.isEmpty)
+        _buildCard([
+          p(
+            classes: 'text-sm font-semibold text-white',
+            [Component.text('No inquiries received yet')],
+          ),
+          p(
+            classes: 'text-xs text-[#8A8A93] leading-relaxed',
+            [
+              Component.text(
+                'Messages submitted through your portfolio Contact Us form will appear here once Firestore allows create access on the `inquiries` collection.',
+              ),
+            ],
+          ),
+        ])
+      else
+        for (int i = 0; i < _inquiries.length; i++)
+          _buildCard([
+            div(classes: 'flex flex-wrap justify-between items-start gap-3', [
+              div(classes: 'space-y-1', [
+                div(classes: 'flex items-center gap-2', [
+                  span(
+                    classes: 'text-sm font-bold text-white',
+                    [Component.text(_inquiries[i].name)],
+                  ),
+                  span(
+                    classes:
+                        'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#AB4AFF]/15 text-[#D8B4FE] border border-[#AB4AFF]/30',
+                    [Component.text(_inquiries[i].followUpType)],
+                  ),
+                ]),
+                a(
+                  href: 'mailto:${_inquiries[i].email}',
+                  classes: 'text-xs text-[#AB4AFF] hover:underline block',
+                  [Component.text(_inquiries[i].email)],
+                ),
+              ]),
+              div(classes: 'flex items-center gap-3', [
+                span(
+                  classes: 'text-[11px] text-[#8A8A93]',
+                  [Component.text(_inquiries[i].createdAt)],
+                ),
+                button(
+                  [Component.text('Delete')],
+                  onClick: () => _deleteInquiry(i),
+                  classes:
+                      'text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer',
+                ),
+              ]),
+            ]),
+            p(
+              classes:
+                  'text-xs sm:text-sm text-[#D4D4DC] leading-relaxed whitespace-pre-line pt-2 border-t border-[#1A1A22]',
+              [Component.text(_inquiries[i].message)],
+            ),
+          ]),
     ]);
   }
 

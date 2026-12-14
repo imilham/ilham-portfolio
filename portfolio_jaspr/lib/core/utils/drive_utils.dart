@@ -69,3 +69,20 @@ String getDriveExternalViewUrl(String? url) {
   }
   return trimmed;
 }
+
+/// Ensures external web URLs include a scheme so relative paths like
+/// `www.linkedin.com/in/...` never resolve as local 404 routes.
+String normalizeExternalUrl(String? url) {
+  final trimmed = (url ?? '').trim();
+  if (trimmed.isEmpty || trimmed == '#') return '';
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  return 'https://$trimmed';
+}
+
+String extractHostLabel(String url) {
+  if (url.isEmpty) return '';
+  final host = Uri.tryParse(url)?.host ?? '';
+  return host.startsWith('www.') ? host.substring(4) : host;
+}

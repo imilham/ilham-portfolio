@@ -42,6 +42,9 @@ class FirebaseService {
   static const String firestoreEndpoint =
       'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/$collection/$docId?key=$apiKey';
 
+  static const String inquiriesCollectionEndpoint =
+      'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/inquiries?key=$apiKey';
+
   static const String authEndpoint =
       'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$apiKey';
 
@@ -132,36 +135,24 @@ class FirebaseService {
     final patchUrl =
         '$firestoreEndpoint&updateMask.fieldPaths=profile&updateMask.fieldPaths=education&updateMask.fieldPaths=experience&updateMask.fieldPaths=projects&updateMask.fieldPaths=gallery&updateMask.fieldPaths=blog';
 
-    String? currentToken = idToken;
-    String? newlyRefreshedToken;
+    final authRes = await _sendWithTokenRefresh(
+      (token) {
+        final headers = <String, String>{'Content-Type': 'application/json'};
+        if (token != null && token.isNotEmpty) {
+          headers['Authorization'] = 'Bearer $token';
+        }
+        return http.patch(
+          Uri.parse(patchUrl),
+          headers: headers,
+          body: jsonEncode({'fields': fieldsMap}),
+        );
+      },
+      idToken: idToken,
+      refreshToken: refreshToken,
+    );
 
-    Future<http.Response> doPatch(String? token) {
-      final headers = <String, String>{
-        'Content-Type': 'application/json',
-      };
-      if (token != null && token.isNotEmpty) {
-        headers['Authorization'] = 'Bearer $token';
-      }
-      return http.patch(
-        Uri.parse(patchUrl),
-        headers: headers,
-        body: jsonEncode({'fields': fieldsMap}),
-      );
-    }
-
-    var response = await doPatch(currentToken);
-
-    // If unauthorized (token expired) and refreshToken is provided, attempt auto-refresh and retry once
-    if ((response.statusCode == 401 || response.statusCode == 403) &&
-        refreshToken != null &&
-        refreshToken.isNotEmpty) {
-      final fresh = await refreshIdToken(refreshToken);
-      if (fresh != null && fresh.isNotEmpty) {
-        newlyRefreshedToken = fresh;
-        currentToken = fresh;
-        response = await doPatch(fresh);
-      }
-    }
+    final response = authRes.response;
+    final newlyRefreshedToken = authRes.refreshedToken;
 
     if (response.statusCode == 200) {
       return SaveResult(
@@ -310,6 +301,8 @@ class FirebaseService {
       heroSummary: (profileMap['heroSummary']?.toString().trim().isNotEmpty ?? false)
           ? profileMap['heroSummary'].toString()
           : defaultSiteData.profile.heroSummary,
+      turnstileSiteKey: profileMap['turnstileSiteKey']?.toString() ?? '',
+      contactWebhookUrl: profileMap['contactWebhookUrl']?.toString() ?? '',
       heroPhoto: resolvedHeroPhoto.isNotEmpty ? resolvedHeroPhoto : rawHeroPhoto,
       siteTitle: profileMap['siteTitle']?.toString() ?? defaultSiteData.profile.siteTitle,
       cvUrl: resolvedCvUrl.isNotEmpty ? resolvedCvUrl : rawCvUrl,
@@ -362,5 +355,154 @@ class FirebaseService {
       gallery: gallery,
       blog: blog,
     );
+  }
+
+  static Future<({http.Response response, String? refreshedToken})>
+      _sendWithTokenRefresh(
+    Future<http.Response> Function(String? token) request, {
+    String? idToken,
+    String? refreshToken,
+  }) async {
+    String? newlyRefreshedToken;
+    var response = await request(idToken);
+    if ((response.statusCode == 401 || response.statusCode == 403) &&
+        refreshToken != null &&
+        refreshToken.isNotEmpty) {
+      final fresh = await refreshIdToken(refreshToken);
+      if (fresh != null && fresh.isNotEmpty) {
+        newlyRefreshedToken = fresh;
+        response = await request(fresh);
+      }
+    }
+    return (response: response, refreshedToken: newlyRefreshedToken);
+  }
+
+  /// Submits a public contact inquiry to an optional webhook (Cloudflare Worker /
+  /// Formspree / Web3Forms) and/or Firestore `inquiries` collection.
+  static Future<({bool success, bool needsMailFallback, String? errorMessage})>
+      submitContactInquiry({
+    required ContactInquiry inquiry,
+    String? contactWebhookUrl,
+    String? turnstileToken,
+  }) async {
+    bool webhookOk = false;
+    bool firestoreOk = false;
+
+    final webhook = (contactWebhookUrl ?? '').trim();
+    if (webhook.isNotEmpty) {
+      try {
+        final res = await http
+            .post(
+              Uri.parse(webhook),
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+              },
+              body: jsonEncode({
+                ...inquiry.toJson(),
+                if (turnstileToken != null && turnstileToken.isNotEmpty)
+                  'cf-turnstile-response': turnstileToken,
+              }),
+            )
+            .timeout(const Duration(seconds: 10));
+        webhookOk = res.statusCode >= 200 && res.statusCode < 300;
+      } catch (_) {}
+    }
+
+    try {
+      final fields = <String, dynamic>{};
+      for (final entry in inquiry.toJson().entries) {
+        fields[entry.key] = _toFirestoreValue(entry.value);
+      }
+      final res = await http
+          .post(
+            Uri.parse(inquiriesCollectionEndpoint),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'fields': fields}),
+          )
+          .timeout(const Duration(seconds: 10));
+      firestoreOk = res.statusCode >= 200 && res.statusCode < 300;
+    } catch (_) {}
+
+    if (webhookOk || firestoreOk) {
+      return (success: true, needsMailFallback: false, errorMessage: null);
+    }
+
+    return (
+      success: false,
+      needsMailFallback: true,
+      errorMessage:
+          'Direct form endpoint is not yet enabled on Firestore/Webhook. You can send via your email app below.',
+    );
+  }
+
+  /// Fetch contact inquiries from Firestore (authenticated Admin only).
+  static Future<({List<ContactInquiry> items, String? refreshedToken, int statusCode})>
+      fetchInquiries({
+    required String idToken,
+    String? refreshToken,
+  }) async {
+    final res = await _sendWithTokenRefresh(
+      (token) => http
+          .get(
+            Uri.parse('$inquiriesCollectionEndpoint&pageSize=100'),
+            headers: {
+              if (token != null && token.isNotEmpty)
+                'Authorization': 'Bearer $token',
+            },
+          )
+          .timeout(const Duration(seconds: 8)),
+      idToken: idToken,
+      refreshToken: refreshToken,
+    );
+
+    if (res.response.statusCode != 200) {
+      return (
+        items: <ContactInquiry>[],
+        refreshedToken: res.refreshedToken,
+        statusCode: res.response.statusCode,
+      );
+    }
+
+    final decoded = jsonDecode(res.response.body) as Map<String, dynamic>;
+    final docs = decoded['documents'] as List<dynamic>? ?? [];
+    final inquiries = <ContactInquiry>[];
+    for (final doc in docs) {
+      if (doc is! Map<String, dynamic>) continue;
+      final fields = doc['fields'] as Map<String, dynamic>? ?? {};
+      final map = <String, dynamic>{};
+      for (final entry in fields.entries) {
+        map[entry.key] = _extractValue(entry.value);
+      }
+      final docPath = doc['name']?.toString() ?? '';
+      inquiries.add(ContactInquiry.fromJson(map, docPath: docPath));
+    }
+    inquiries.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return (
+      items: inquiries,
+      refreshedToken: res.refreshedToken,
+      statusCode: 200,
+    );
+  }
+
+  static Future<bool> deleteInquiry({
+    required String docPath,
+    required String idToken,
+    String? refreshToken,
+  }) async {
+    if (docPath.isEmpty) return false;
+    final url = 'https://firestore.googleapis.com/v1/$docPath?key=$apiKey';
+    final res = await _sendWithTokenRefresh(
+      (token) => http.delete(
+        Uri.parse(url),
+        headers: {
+          if (token != null && token.isNotEmpty)
+            'Authorization': 'Bearer $token',
+        },
+      ),
+      idToken: idToken,
+      refreshToken: refreshToken,
+    );
+    return res.response.statusCode == 200;
   }
 }

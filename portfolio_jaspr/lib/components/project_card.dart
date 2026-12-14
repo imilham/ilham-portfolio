@@ -13,20 +13,9 @@ String projectGridClasses(int count) {
   return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
 }
 
-String normalizeProjectUrl(String url) {
-  final trimmed = url.trim();
-  if (trimmed.isEmpty || trimmed == '#') return '';
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    return trimmed;
-  }
-  return 'https://$trimmed';
-}
+String normalizeProjectUrl(String url) => normalizeExternalUrl(url);
 
-String extractProjectHost(String url) {
-  if (url.isEmpty) return '';
-  final host = Uri.tryParse(url)?.host ?? '';
-  return host.startsWith('www.') ? host.substring(4) : host;
-}
+String extractProjectHost(String url) => extractHostLabel(url);
 
 ({String association, String description}) resolveProjectDisplay(Project project) {
   final explicit = project.associatedWith.trim();

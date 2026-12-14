@@ -9,6 +9,8 @@ class Profile {
   final String twitter;
   final String whatsapp;
   final String heroSummary;
+  final String turnstileSiteKey;
+  final String contactWebhookUrl;
   final String heroPhoto;
   final String siteTitle;
   final String cvUrl;
@@ -35,6 +37,8 @@ class Profile {
     required this.twitter,
     this.whatsapp = '',
     this.heroSummary = '',
+    this.turnstileSiteKey = '',
+    this.contactWebhookUrl = '',
     required this.heroPhoto,
     required this.siteTitle,
     required this.cvUrl,
@@ -63,6 +67,8 @@ class Profile {
       twitter: json['twitter'] as String? ?? '',
       whatsapp: json['whatsapp'] as String? ?? '',
       heroSummary: json['heroSummary'] as String? ?? '',
+      turnstileSiteKey: json['turnstileSiteKey'] as String? ?? '',
+      contactWebhookUrl: json['contactWebhookUrl'] as String? ?? '',
       heroPhoto: json['heroPhoto'] as String? ?? '',
       siteTitle: json['siteTitle'] as String? ?? '',
       cvUrl: json['cvUrl'] as String? ?? '',
@@ -88,6 +94,8 @@ class Profile {
         'twitter': twitter,
         'whatsapp': whatsapp,
         'heroSummary': heroSummary,
+        'turnstileSiteKey': turnstileSiteKey,
+        'contactWebhookUrl': contactWebhookUrl,
         'heroPhoto': heroPhoto,
         'siteTitle': siteTitle,
         'cvUrl': cvUrl,
@@ -109,6 +117,8 @@ class Profile {
     String? twitter,
     String? whatsapp,
     String? heroSummary,
+    String? turnstileSiteKey,
+    String? contactWebhookUrl,
     String? heroPhoto,
     String? siteTitle,
     String? cvUrl,
@@ -129,6 +139,8 @@ class Profile {
       twitter: twitter ?? this.twitter,
       whatsapp: whatsapp ?? this.whatsapp,
       heroSummary: heroSummary ?? this.heroSummary,
+      turnstileSiteKey: turnstileSiteKey ?? this.turnstileSiteKey,
+      contactWebhookUrl: contactWebhookUrl ?? this.contactWebhookUrl,
       heroPhoto: heroPhoto ?? this.heroPhoto,
       siteTitle: siteTitle ?? this.siteTitle,
       cvUrl: cvUrl ?? this.cvUrl,

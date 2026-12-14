@@ -65,6 +65,13 @@ void main() {
       }),
       // Vercel Web Analytics (privacy-friendly, zero-cookie static site tracking)
       script(src: '/_vercel/insights/script.js', defer: true),
+      // Cloudflare Turnstile bot protection & auto-mount helper
+      script(
+        src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
+        defer: true,
+        attributes: {'async': ''},
+      ),
+      script(src: '/turnstile_init.js', defer: true),
     ],
     body: const App(),
   ));

@@ -143,9 +143,22 @@ class _BlogState extends State<Blog> {
     );
   }
 
+  String _resolveExcerpt(BlogPost post) {
+    final explicit = post.excerpt.trim();
+    if (explicit.isNotEmpty) return explicit;
+    final cleaned = post.content
+        .replaceAll(RegExp(r'```[\s\S]*?```'), ' ')
+        .replaceAll(RegExp(r'[#*>`]'), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (cleaned.length <= 160) return cleaned;
+    return '${cleaned.substring(0, 157)}...';
+  }
+
   Component _buildPostCard(BlogPost post) {
     final coverUrl = getDriveViewUrl(post.coverImage, width: 800);
     final route = _postRoute(post);
+    final excerpt = _resolveExcerpt(post);
 
     return div(
       classes:
@@ -193,11 +206,12 @@ class _BlogState extends State<Blog> {
                     'text-xl font-bold text-white group-hover:text-[#AB4AFF] transition-colors',
                 [Component.text(post.title)],
               ),
-              p(
-                classes:
-                    'text-sm text-[#8A8A93] leading-relaxed line-clamp-3',
-                [Component.text(post.excerpt)],
-              ),
+              if (excerpt.isNotEmpty)
+                p(
+                  classes:
+                      'text-sm text-[#8A8A93] leading-relaxed line-clamp-3',
+                  [Component.text(excerpt)],
+                ),
             ]),
             div(
               classes: 'pt-4 border-t border-[#1A1A22]',

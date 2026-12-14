@@ -195,3 +195,44 @@ class BlogPost {
     );
   }
 }
+
+class ContactInquiry {
+  final String id;
+  final String docPath;
+  final String name;
+  final String email;
+  final String followUpType;
+  final String message;
+  final String createdAt;
+
+  const ContactInquiry({
+    required this.id,
+    this.docPath = '',
+    required this.name,
+    required this.email,
+    required this.followUpType,
+    required this.message,
+    required this.createdAt,
+  });
+
+  factory ContactInquiry.fromJson(Map<String, dynamic> json, {String docPath = ''}) {
+    return ContactInquiry(
+      id: json['id'] as String? ?? '',
+      docPath: docPath,
+      name: json['name'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      followUpType: json['followUpType'] as String? ?? 'General Inquiry',
+      message: json['message'] as String? ?? '',
+      createdAt: json['createdAt'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'email': email,
+        'followUpType': followUpType,
+        'message': message,
+        'createdAt': createdAt,
+      };
+}
