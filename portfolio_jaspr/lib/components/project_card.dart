@@ -50,6 +50,16 @@ String extractProjectHost(String url) {
   return (association: '', description: project.description);
 }
 
+String projectLogoBoxClasses(Project project, {bool large = false}) {
+  final sizeClasses = large
+      ? 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-2'
+      : 'w-14 h-14 rounded-xl p-1.5';
+  final surfaceClasses = project.lightLogoBg
+      ? 'bg-white border border-white/80 shadow-sm'
+      : 'bg-[#09090D] border border-white/[0.08]';
+  return '$sizeClasses $surfaceClasses overflow-hidden shrink-0 flex items-center justify-center';
+}
+
 class ProjectCard extends StatelessComponent {
   final Project project;
   final void Function(Project project) onSelect;
@@ -82,8 +92,7 @@ class ProjectCard extends StatelessComponent {
           div(classes: 'flex items-start justify-between gap-3', [
             div(classes: 'flex items-center gap-3.5 min-w-0', [
               div(
-                classes:
-                    'w-14 h-14 rounded-xl bg-[#09090D] border border-white/[0.08] overflow-hidden shrink-0 flex items-center justify-center p-1.5',
+                classes: projectLogoBoxClasses(project),
                 [
                   if (imageUrl.isNotEmpty)
                     img(
@@ -265,8 +274,7 @@ class ProjectDetailModal extends StatelessComponent {
             // Project Identity Header
             div(classes: 'flex items-center gap-4 sm:gap-5', [
               div(
-                classes:
-                    'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#09090D] border border-white/[0.1] overflow-hidden shrink-0 flex items-center justify-center p-2',
+                classes: projectLogoBoxClasses(project, large: true),
                 [
                   if (imageUrl.isNotEmpty)
                     img(

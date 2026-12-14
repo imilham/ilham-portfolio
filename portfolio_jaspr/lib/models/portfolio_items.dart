@@ -8,6 +8,7 @@ class Project {
   final String githubUrl;
   final bool featured;
   final String image;
+  final bool lightLogoBg;
 
   const Project({
     required this.id,
@@ -19,6 +20,7 @@ class Project {
     required this.githubUrl,
     this.featured = false,
     required this.image,
+    this.lightLogoBg = false,
   });
 
   factory Project.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,7 @@ class Project {
       githubUrl: json['githubUrl'] as String? ?? '',
       featured: json['featured'] as bool? ?? false,
       image: json['image'] as String? ?? '',
+      lightLogoBg: json['lightLogoBg'] as bool? ?? false,
     );
   }
 
@@ -45,6 +48,7 @@ class Project {
         'githubUrl': githubUrl,
         'featured': featured,
         'image': image,
+        'lightLogoBg': lightLogoBg,
       };
 
   Project copyWith({
@@ -57,6 +61,7 @@ class Project {
     String? githubUrl,
     bool? featured,
     String? image,
+    bool? lightLogoBg,
   }) {
     return Project(
       id: id ?? this.id,
@@ -68,6 +73,7 @@ class Project {
       githubUrl: githubUrl ?? this.githubUrl,
       featured: featured ?? this.featured,
       image: image ?? this.image,
+      lightLogoBg: lightLogoBg ?? this.lightLogoBg,
     );
   }
 }

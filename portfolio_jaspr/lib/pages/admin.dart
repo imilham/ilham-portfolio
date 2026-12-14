@@ -1225,7 +1225,7 @@ class _AdminPageState extends State<AdminPage> {
                 classes: _inputClass,
               ),
             ),
-            div(classes: 'flex items-center gap-2 pt-6', [
+            div(classes: 'flex flex-wrap items-center gap-6 pt-6', [
               label(classes: 'flex items-center gap-2 cursor-pointer text-xs font-medium', [
                 input(
                   type: InputType.checkbox,
@@ -1234,6 +1234,15 @@ class _AdminPageState extends State<AdminPage> {
                   classes: 'w-4 h-4 accent-[#AB4AFF]',
                 ),
                 Component.text('Featured on Homepage'),
+              ]),
+              label(classes: 'flex items-center gap-2 cursor-pointer text-xs font-medium', [
+                input(
+                  type: InputType.checkbox,
+                  checked: _data.projects[i].lightLogoBg,
+                  onChange: (val) => _updateProject(i, (prof) => prof.copyWith(lightLogoBg: !_data.projects[i].lightLogoBg)),
+                  classes: 'w-4 h-4 accent-[#AB4AFF]',
+                ),
+                Component.text('White Logo Background'),
               ]),
             ]),
           ]),
