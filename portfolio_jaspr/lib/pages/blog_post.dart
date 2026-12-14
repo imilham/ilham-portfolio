@@ -129,7 +129,7 @@ class _BlogPostPageState extends State<BlogPostPage> {
               Link(
                 to: '/blog',
                 classes:
-                    'inline-block px-4 py-2 rounded-lg bg-[#AB4AFF] text-white font-medium',
+                    'inline-block px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium',
                 child: Component.text('← Back to Blog'),
               ),
             ]),
@@ -143,7 +143,7 @@ class _BlogPostPageState extends State<BlogPostPage> {
 
     return div(
       classes:
-          'min-h-screen bg-[#0A0A0C] text-[#F4F4F6] flex flex-col justify-between relative selection:bg-[#AB4AFF] selection:text-white',
+          'min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col justify-between relative',
       [
         const AmbientBackground(),
         div(
@@ -160,37 +160,38 @@ class _BlogPostPageState extends State<BlogPostPage> {
                   Link(
                     to: '/blog',
                     classes:
-                        'inline-flex items-center gap-2 text-sm text-[#AB4AFF] hover:underline',
+                        'inline-flex items-center gap-2 text-sm text-[#38BDF8] hover:underline',
                     child: Component.text('← Back to all articles'),
                   ),
 
                   // Header
                   div(
-                    classes: 'space-y-4 border-b border-[#1A1A22] pb-8',
+                    classes: 'space-y-4 border-b border-white/[0.08] pb-8',
                     [
                       div(
                         classes:
-                            'flex flex-wrap items-center gap-3 text-xs text-[#8A8A93]',
+                            'font-mono flex flex-wrap items-center gap-3 text-xs text-[#A1A1AA]',
                         [
                           span([Component.text(post.publishedAt)]),
                           span([Component.text('•')]),
                           for (var tag in post.tags)
                             span(
                               classes:
-                                  'px-2.5 py-0.5 rounded-full bg-[#1A1A22] text-[#C4C4CC] border border-[#2A2A36]',
+                                  'px-2.5 py-0.5 rounded-full bg-[#111115] text-[#D4D4D8] border border-white/[0.1]',
                               [Component.text(tag)],
                             ),
                         ],
                       ),
                       h1(
                         classes:
-                            'text-3xl sm:text-5xl font-extrabold text-white leading-tight',
+                            'font-display text-3xl sm:text-5xl font-bold text-[#FAFAFA] leading-tight tracking-[-0.03em]',
                         [Component.text(post.title)],
                       ),
-                      p(
-                        classes: 'text-lg text-[#8A8A93] italic',
-                        [Component.text(post.excerpt)],
-                      ),
+                      if (post.excerpt.trim().isNotEmpty)
+                        p(
+                          classes: 'text-lg text-[#A1A1AA]',
+                          [Component.text(post.excerpt)],
+                        ),
                     ],
                   ),
 
@@ -298,12 +299,12 @@ class _BlogPostPageState extends State<BlogPostPage> {
         continue;
       }
 
-      // Blockquote
+      // Blockquote (clean rounded inset card without one-sided bar)
       if (trimmed.startsWith('> ')) {
         blocks.add(
           blockquote(
             classes:
-                'border-l-2 border-[#AB4AFF] pl-4 italic text-[#A1A1AA] py-1',
+                'rounded-xl bg-[#111115] border border-white/[0.1] px-5 py-3.5 italic text-[#D4D4D8]',
             _parseInlineMarkdown(trimmed.substring(2).trim()),
           ),
         );
@@ -411,7 +412,7 @@ class _BlogPostPageState extends State<BlogPostPage> {
         children.add(
           code(
             classes:
-                'px-1.5 py-0.5 rounded bg-[#1A1A22] text-[#D8B4FE] font-mono text-sm',
+                'px-1.5 py-0.5 rounded bg-[#18181F] text-[#7DD3FC] font-mono text-sm border border-white/[0.08]',
             [Component.text(match.group(2)!)],
           ),
         );

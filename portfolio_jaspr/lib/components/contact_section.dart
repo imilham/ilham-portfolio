@@ -7,6 +7,7 @@ import '../core/services/firebase_service.dart';
 import '../core/utils/drive_utils.dart';
 import '../models/portfolio_items.dart';
 import '../models/profile.dart';
+import 'ui_icons.dart';
 
 class ContactSection extends StatefulComponent {
   final Profile profile;
@@ -191,29 +192,18 @@ class _ContactSectionState extends State<ContactSection> {
 
     return section(
       id: 'contact',
-      classes: 'py-24 px-6 bg-transparent border-t border-[#1A1A22]/60',
+      classes: 'py-24 px-6 bg-transparent border-t border-white/[0.08]',
       [
         div(classes: 'max-w-6xl mx-auto space-y-12', [
-          // Header
+          // Clean Heading (No eyebrow cliché or gradient text)
           div(classes: 'space-y-4 max-w-2xl mx-auto text-center', [
-            span(
-              classes:
-                  'text-xs font-semibold text-[#AB4AFF] uppercase tracking-wider',
-              [Component.text("Let's Collaborate")],
-            ),
             h2(
               classes:
-                  'text-3xl sm:text-5xl font-extrabold tracking-tight text-white',
-              [
-                Component.text('Ready to Build Something '),
-                span(
-                  classes: 'text-[#AB4AFF]',
-                  [Component.text('Extraordinary?')],
-                ),
-              ],
+                  'font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#FAFAFA]',
+              [Component.text("Let's Build Together")],
             ),
             p(
-              classes: 'text-base sm:text-lg text-[#8A8A93] leading-relaxed',
+              classes: 'text-base sm:text-lg text-[#A1A1AA] leading-relaxed',
               [
                 Component.text(
                   'Whether you have an ambitious mobile app concept, an architecture consultation, or a contract opportunity, reach out directly below.',
@@ -227,19 +217,19 @@ class _ContactSectionState extends State<ContactSection> {
             // Direct Inquiries Card
             div(
               classes:
-                  'lg:col-span-5 p-7 sm:p-9 rounded-3xl bg-gradient-to-b from-[#121216] to-[#0D0D10] border border-[#2A2A36] flex flex-col justify-between gap-8 shadow-2xl',
+                  'lg:col-span-5 p-7 sm:p-9 rounded-2xl bg-[#111115] border border-white/[0.08] flex flex-col justify-between gap-8 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.7)]',
               [
                 div(classes: 'space-y-6', [
                   div(classes: 'space-y-2', [
                     div(
-                      classes: 'text-xs uppercase tracking-wider text-[#8A8A93]',
+                      classes: 'text-xs font-medium uppercase tracking-wider text-[#A1A1AA]',
                       [Component.text('Direct Inquiries')],
                     ),
                     div(classes: 'flex flex-wrap items-center gap-3', [
                       a(
                         href: 'mailto:$displayEmail',
                         classes:
-                            'text-xl sm:text-2xl font-bold text-white hover:text-[#AB4AFF] transition-colors break-all',
+                            'font-display text-xl sm:text-2xl font-bold text-[#FAFAFA] hover:text-[#38BDF8] transition-colors break-all',
                         [Component.text(displayEmail)],
                       ),
                       button(
@@ -247,7 +237,7 @@ class _ContactSectionState extends State<ContactSection> {
                         onClick: () => _copyEmail(displayEmail),
                         classes: _copied
                             ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition-all cursor-pointer'
-                            : 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#1A1A22] hover:bg-[#2A2A36] text-[#C4C4CC] hover:text-white border border-[#2A2A36] transition-all cursor-pointer',
+                            : 'px-3 py-1 rounded-lg text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] text-[#D4D4D8] hover:text-white border border-white/[0.1] transition-all cursor-pointer',
                         attributes: {'aria-label': 'Copy email address'},
                       ),
                     ]),
@@ -255,7 +245,7 @@ class _ContactSectionState extends State<ContactSection> {
 
                   div(classes: 'space-y-3', [
                     div(
-                      classes: 'text-xs uppercase tracking-wider text-[#8A8A93]',
+                      classes: 'text-xs font-medium uppercase tracking-wider text-[#A1A1AA]',
                       [Component.text('Connect Elsewhere')],
                     ),
                     div(classes: 'flex flex-wrap gap-2.5', [
@@ -279,15 +269,19 @@ class _ContactSectionState extends State<ContactSection> {
 
                 div(
                   classes:
-                      'pt-5 border-t border-[#1A1A22] text-xs text-[#8A8A93] space-y-1.5',
+                      'pt-5 border-t border-white/[0.08] text-xs text-[#A1A1AA] space-y-2',
                   [
-                    div([
+                    div(classes: 'flex items-center gap-2 text-[#D4D4D8]', [
+                      span(
+                        classes: 'text-[#38BDF8]',
+                        [UiIcon.mapPin(classes: 'w-4 h-4')],
+                      ),
                       Component.text(
-                        '📍 Based in ${profile.location.isNotEmpty ? profile.location : "Colombo, Sri Lanka"} • Remote Worldwide',
+                        'Based in ${profile.location.isNotEmpty ? profile.location : "Colombo, Sri Lanka"} • Remote Worldwide',
                       ),
                     ]),
                     div(
-                      classes: 'text-[11px] text-[#6B6B76]',
+                      classes: 'text-xs text-[#A1A1AA]',
                       [
                         Component.text(
                           'Available for Flutter architecture, consulting & product builds.',
@@ -302,7 +296,7 @@ class _ContactSectionState extends State<ContactSection> {
             // Contact Us Form Card
             div(
               classes:
-                  'lg:col-span-7 p-7 sm:p-9 rounded-3xl bg-gradient-to-b from-[#121216] to-[#0D0D10] border border-[#2A2A36] shadow-2xl space-y-6',
+                  'lg:col-span-7 p-7 sm:p-9 rounded-2xl bg-[#111115] border border-white/[0.08] shadow-[0_16px_40px_-16px_rgba(0,0,0,0.7)] space-y-6',
               [
                 div(
                   classes:
@@ -421,8 +415,8 @@ class _ContactSectionState extends State<ContactSection> {
                             onClick: () =>
                                 setState(() => _followUpType = option),
                             classes: _followUpType == option
-                                ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#AB4AFF]/20 text-[#E9D5FF] border border-[#AB4AFF]/50 transition-all cursor-pointer'
-                                : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09090D] text-[#A1A1AA] hover:text-white border border-[#242432] transition-all cursor-pointer',
+                                ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#38BDF8]/15 text-[#BAE6FD] border border-[#38BDF8]/40 transition-colors cursor-pointer'
+                                : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09090B] text-[#A1A1AA] hover:text-white border border-white/[0.1] transition-colors cursor-pointer',
                           ),
                       ]),
                     ]),
@@ -470,11 +464,11 @@ class _ContactSectionState extends State<ContactSection> {
                         type: ButtonType.submit,
                         disabled: _isSubmitting,
                         classes:
-                            'px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-[#AB4AFF] to-[#8B1FFF] hover:from-[#9732f0] hover:to-[#7812e5] shadow-lg shadow-[#AB4AFF]/25 transition-all cursor-pointer disabled:opacity-50',
+                            'px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#2563EB] hover:bg-[#1D4ED8] shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)] transition-colors cursor-pointer disabled:opacity-50',
                       ),
                       if (siteKey.isNotEmpty)
                         span(
-                          classes: 'text-[11px] text-[#6B6B76]',
+                          classes: 'text-[11px] text-[#A1A1AA]',
                           [Component.text('Protected by Cloudflare Turnstile')],
                         ),
                     ]),
@@ -489,14 +483,14 @@ class _ContactSectionState extends State<ContactSection> {
   }
 
   static const String _fieldClass =
-      'w-full px-4 py-2.5 bg-[#09090D] border border-[#242432] rounded-xl focus:border-[#AB4AFF] focus:outline-none transition-colors text-xs sm:text-sm text-[#F4F4F6] placeholder-[#52525E]';
+      'w-full px-4 py-2.5 bg-[#09090B] border border-white/[0.12] rounded-xl focus:border-[#38BDF8] focus:outline-none transition-colors text-xs sm:text-sm text-[#FAFAFA] placeholder-[#71717A]';
 
   Component _socialLink(String title, String url) {
     return a(
       href: url,
       target: Target.blank,
       classes:
-          'px-4 py-2 rounded-xl text-xs font-semibold bg-[#1A1A22] text-[#C4C4CC] hover:text-white hover:bg-[#2A2A36] border border-[#2A2A36] transition-all',
+          'px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-[#D4D4D8] hover:text-white hover:bg-white/[0.08] border border-white/[0.1] transition-colors',
       [Component.text(title)],
     );
   }

@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
+import 'ui_icons.dart';
 
 class Navigation extends StatelessComponent {
   const Navigation({super.key});
@@ -12,7 +13,7 @@ class Navigation extends StatelessComponent {
   Component build(BuildContext context) {
     return nav(
       classes:
-          'fixed top-0 left-0 right-0 z-50 bg-[#0A0A0C]/85 backdrop-blur-md border-b border-[#1A1A22] transition-all',
+          'fixed top-0 left-0 right-0 z-50 bg-[#09090B]/90 backdrop-blur-md border-b border-white/[0.08] transition-colors',
       [
         div(
           classes: 'max-w-7xl mx-auto px-6 py-4 relative',
@@ -25,14 +26,14 @@ class Navigation extends StatelessComponent {
             ),
 
             div(classes: 'flex items-center justify-between', [
-              // Logo
+              // Wordmark
               Link(
                 to: '/',
                 classes:
-                    'text-2xl font-bold tracking-tight text-white hover:opacity-90 flex items-center gap-1.5',
+                    'font-display text-xl sm:text-2xl font-bold tracking-tight text-[#FAFAFA] hover:opacity-90 flex items-center',
                 child: span([
                   Component.text('imilham'),
-                  span(classes: 'text-[#AB4AFF]', [Component.text('.')]),
+                  span(classes: 'text-[#38BDF8]', [Component.text('.')]),
                 ]),
               ),
 
@@ -41,31 +42,31 @@ class Navigation extends StatelessComponent {
                 a(
                   href: '/#about',
                   classes:
-                      'text-sm font-medium text-[#C4C4CC] hover:text-[#AB4AFF] transition-colors',
+                      'text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors',
                   [Component.text('About')],
                 ),
                 a(
                   href: '/#projects',
                   classes:
-                      'text-sm font-medium text-[#C4C4CC] hover:text-[#AB4AFF] transition-colors',
+                      'text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors',
                   [Component.text('Projects')],
                 ),
                 a(
                   href: '/#gallery',
                   classes:
-                      'text-sm font-medium text-[#C4C4CC] hover:text-[#AB4AFF] transition-colors',
+                      'text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors',
                   [Component.text('Gallery')],
                 ),
                 Link(
                   to: '/blog',
                   classes:
-                      'text-sm font-medium text-[#C4C4CC] hover:text-[#AB4AFF] transition-colors',
+                      'text-sm font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors',
                   child: Component.text('Blog'),
                 ),
                 a(
                   href: '/#contact',
                   classes:
-                      'px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#AB4AFF] hover:bg-[#9732f0] transition-all shadow-lg shadow-[#AB4AFF]/20 hover:shadow-xl hover:shadow-[#AB4AFF]/30',
+                      'px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-[0_6px_16px_-4px_rgba(37,99,235,0.45)]',
                   [Component.text('Get in Touch')],
                 ),
               ]),
@@ -75,18 +76,18 @@ class Navigation extends StatelessComponent {
                 a(
                   href: '/#contact',
                   classes:
-                      'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#AB4AFF] hover:bg-[#9732f0] transition-colors',
+                      'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors',
                   [Component.text('Contact')],
                 ),
                 label(
                   classes:
-                      'inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#121218] border border-[#242432] text-[#E4E4EA] hover:border-[#AB4AFF]/50 cursor-pointer select-none transition-colors',
+                      'inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#111115] border border-white/[0.1] text-[#E4E4E7] hover:border-[#38BDF8]/50 cursor-pointer select-none transition-colors',
                   attributes: {
                     'for': 'mobile-nav-toggle',
                     'aria-label': 'Toggle navigation menu',
                   },
                   [
-                    span(classes: 'text-base leading-none', [Component.text('☰')]),
+                    UiIcon.menu(classes: 'w-4 h-4'),
                   ],
                 ),
               ]),
@@ -95,14 +96,14 @@ class Navigation extends StatelessComponent {
             // Mobile Collapsible Drawer
             div(
               classes:
-                  'hidden peer-checked:flex md:hidden flex-col gap-1.5 mt-4 pt-4 border-t border-[#1A1A22]',
+                  'hidden peer-checked:flex md:hidden flex-col gap-1.5 mt-4 pt-4 border-t border-white/[0.08]',
               [
                 _mobileAnchorLink('/#about', 'About'),
                 _mobileAnchorLink('/#projects', 'Featured Projects'),
                 Link(
                   to: '/projects',
                   classes:
-                      'px-3 py-2.5 rounded-xl text-sm font-medium text-[#D4D4DC] hover:text-white hover:bg-white/[0.05] transition-colors',
+                      'px-3 py-2.5 rounded-lg text-sm font-medium text-[#D4D4D8] hover:text-white hover:bg-white/[0.05] transition-colors',
                   child: span(
                     attributes: {'onclick': _closeDrawerScript},
                     [Component.text('All Projects')],
@@ -112,7 +113,7 @@ class Navigation extends StatelessComponent {
                 Link(
                   to: '/blog',
                   classes:
-                      'px-3 py-2.5 rounded-xl text-sm font-medium text-[#D4D4DC] hover:text-white hover:bg-white/[0.05] transition-colors',
+                      'px-3 py-2.5 rounded-lg text-sm font-medium text-[#D4D4D8] hover:text-white hover:bg-white/[0.05] transition-colors',
                   child: span(
                     attributes: {'onclick': _closeDrawerScript},
                     [Component.text('Blog')],
@@ -121,7 +122,7 @@ class Navigation extends StatelessComponent {
                 a(
                   href: '/#contact',
                   classes:
-                      'mt-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-center text-white bg-gradient-to-r from-[#AB4AFF] to-[#8B1FFF]',
+                      'mt-1 px-4 py-2.5 rounded-lg text-sm font-semibold text-center text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors',
                   attributes: {'onclick': _closeDrawerScript},
                   [Component.text('Get in Touch')],
                 ),
@@ -137,7 +138,7 @@ class Navigation extends StatelessComponent {
     return a(
       href: href,
       classes:
-          'px-3 py-2.5 rounded-xl text-sm font-medium text-[#D4D4DC] hover:text-white hover:bg-white/[0.05] transition-colors',
+          'px-3 py-2.5 rounded-lg text-sm font-medium text-[#D4D4D8] hover:text-white hover:bg-white/[0.05] transition-colors',
       attributes: {'onclick': _closeDrawerScript},
       [Component.text(title)],
     );

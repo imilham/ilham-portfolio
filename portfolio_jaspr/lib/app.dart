@@ -18,7 +18,7 @@ class App extends StatelessComponent {
   Component build(BuildContext context) {
     return div(
       classes:
-          'min-h-screen bg-[#020204] text-[#F4F4F6] font-sans antialiased selection:bg-[#AB4AFF] selection:text-white',
+          'min-h-screen bg-[#09090B] text-[#FAFAFA] font-sans antialiased',
       [
         Router(routes: [
           Route(

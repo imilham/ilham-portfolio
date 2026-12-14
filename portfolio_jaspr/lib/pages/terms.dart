@@ -12,7 +12,7 @@ class TermsPage extends StatelessComponent {
   Component build(BuildContext context) {
     return div(
       classes:
-          'min-h-screen bg-[#040407] text-[#F4F4F6] flex flex-col justify-between relative selection:bg-[#AB4AFF] selection:text-white',
+          'min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col justify-between relative',
       [
         const AmbientBackground(),
         div(
@@ -42,20 +42,12 @@ class TermsPage extends StatelessComponent {
 
                   // Header
                   div(classes: 'space-y-4 border-b border-white/10 pb-8', [
-                    span(
-                      classes:
-                          'text-xs font-semibold text-[#AB4AFF] uppercase tracking-widest',
-                      [Component.text('Legal & Terms')],
-                    ),
                     h1(
                       classes:
-                          'text-4xl sm:text-5xl font-extrabold text-white tracking-tight',
-                      [
-                        Component.text('Terms and '),
-                        span(classes: 'text-[#AB4AFF]', [Component.text('Conditions')]),
-                      ],
+                          'font-display text-4xl sm:text-5xl font-bold text-[#FAFAFA] tracking-tight',
+                      [Component.text('Terms and Conditions')],
                     ),
-                    p(classes: 'text-sm text-[#A1A1AA]', [
+                    p(classes: 'font-mono text-sm text-[#A1A1AA]', [
                       Component.text('Last updated: November 2026'),
                     ]),
                   ]),
@@ -130,7 +122,7 @@ class TermsPage extends StatelessComponent {
                           a(
                             href: '/#contact',
                             classes:
-                                'text-[#AB4AFF] hover:underline font-medium',
+                                'text-[#38BDF8] hover:underline font-medium',
                             [Component.text('the contact section')],
                           ),
                           Component.text('.'),

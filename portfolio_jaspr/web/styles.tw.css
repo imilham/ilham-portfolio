@@ -3,259 +3,97 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    background-color: #020204;
-    color: #F4F4F6;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow-x: hidden;
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
-  /* GPU-Accelerate Offscreen Rendering for Silky-Smooth Scrolling */
+  body {
+    background-color: #09090B;
+    color: #FAFAFA;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    caret-color: #38BDF8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #38BDF8;
+    color: #06131F;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09090B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272A;
+    border-radius: 9999px;
+    border: 2px solid #09090B;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+
+  /* GPU-Accelerate Offscreen Rendering for Smooth Scrolling */
   section {
     content-visibility: auto;
-    contain-intrinsic-size: 0 600px;
+    contain-intrinsic-size: 0 560px;
   }
 }
 
-/* --- Deep Cosmic Space & Starfield (GPU Hardware-Accelerated 60/120 FPS) --- */
-
-/* Cosmic Deep Space Background with Hardware Isolation */
-.bg-deep-space {
-  background: 
-    radial-gradient(circle at 85% 25%, rgba(171, 74, 255, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 15% 65%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
-    #020204;
-  contain: strict;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: transform;
+/* --- Precision Dark Studio Canvas (Architectural Grid + Subtle Key Light) --- */
+.bg-studio-canvas {
+  background-color: #09090B;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 75% 0%, rgba(56, 189, 248, 0.055), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 15% 20%, rgba(37, 99, 235, 0.045), transparent 70%);
 }
 
-/* Pure GPU-composited animations (Only transform3d and opacity, zero layout/paint thrash) */
-@keyframes starDriftFast {
-  0%, 100% {
-    opacity: 0.45;
-    transform: translate3d(0, 0, 0) scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(-10px, 12px, 0) scale(1.35);
-  }
-}
-
-@keyframes starDriftSlow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: translate3d(0, 0, 0) scale(0.95);
-  }
-  50% {
-    opacity: 0.95;
-    transform: translate3d(10px, -10px, 0) scale(1.25);
-  }
-}
-
-@keyframes starDriftPulse {
-  0%, 100% {
-    opacity: 0.5;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(8px, 10px, 0) scale(1.5);
-  }
-}
-
-@keyframes starSparkle {
-  0%, 100% {
-    opacity: 0.4;
-    transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.6) rotate(45deg);
-  }
-}
-
-/* Pre-cached static glows using lightweight box-shadow instead of dynamic CPU filter */
-.star-fast {
-  animation: starDriftFast 2.4s ease-in-out infinite;
-  box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
-  will-change: transform, opacity;
-}
-
-.star-slow {
-  animation: starDriftSlow 3.8s ease-in-out infinite;
-  box-shadow: 0 0 1.5px rgba(255, 255, 255, 0.7);
-  will-change: transform, opacity;
-}
-
-.star-pulse {
-  animation: starDriftPulse 2.8s ease-in-out infinite;
-  box-shadow: 0 0 4px rgba(171, 74, 255, 0.8), 0 0 8px rgba(192, 132, 252, 0.5);
-  will-change: transform, opacity;
-}
-
-.star-sparkle {
-  animation: starSparkle 2.2s ease-in-out infinite;
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9), 0 0 8px rgba(56, 189, 248, 0.6);
-  will-change: transform, opacity;
-}
-
-/* Floating Stardust Motes Rising Upward */
-@keyframes dustFloat1 {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(40px, -300px, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes dustFloat2 {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.8;
-  }
-  85% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate3d(-35px, -260px, 0);
-    opacity: 0;
-  }
-}
-
-.dust-mote-1 {
-  animation: dustFloat1 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
-}
-
-.dust-mote-2 {
-  animation: dustFloat2 13s cubic-bezier(0.4, 0, 0.2, 1) infinite 3s;
-  will-change: transform, opacity;
-}
-
-.dust-mote-3 {
-  animation: dustFloat1 16s cubic-bezier(0.4, 0, 0.2, 1) infinite 6s;
-  will-change: transform, opacity;
-}
-
-/* Shooting Stars (Meteors) Streaking Across the Cosmos */
-@keyframes shootingStar1 {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-    transform: translate3d(-50px, 32px, 0) rotate(-35deg) scaleX(1);
-  }
-  22% {
-    transform: translate3d(-500px, 320px, 0) rotate(-35deg) scaleX(1.8);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(-500px, 320px, 0) rotate(-35deg) scaleX(0);
-    opacity: 0;
-  }
-}
-
-@keyframes shootingStar2 {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-42deg) scaleX(0);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-    transform: translate3d(-60px, 45px, 0) rotate(-42deg) scaleX(1);
-  }
-  24% {
-    transform: translate3d(-520px, 390px, 0) rotate(-42deg) scaleX(2);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(-520px, 390px, 0) rotate(-42deg) scaleX(0);
-    opacity: 0;
-  }
-}
-
-@keyframes shootingStar3 {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-    transform: translate3d(-40px, 22px, 0) rotate(-28deg) scaleX(1);
-  }
-  25% {
-    transform: translate3d(-440px, 240px, 0) rotate(-28deg) scaleX(1.6);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(-440px, 240px, 0) rotate(-28deg) scaleX(0);
-    opacity: 0;
-  }
-}
-
-.shooting-star-1 {
-  animation: shootingStar1 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite 0.5s;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(171, 74, 255, 0.85), transparent);
-  will-change: transform, opacity;
-}
-
-.shooting-star-2 {
-  animation: shootingStar2 7.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite 2.5s;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(56, 189, 248, 0.85), transparent);
-  will-change: transform, opacity;
-}
-
-.shooting-star-3 {
-  animation: shootingStar3 9.0s cubic-bezier(0.25, 0.1, 0.25, 1) infinite 4.5s;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(216, 180, 254, 0.85), transparent);
-  will-change: transform, opacity;
-}
-
-/* Glowing Halo around Circular Photo */
-@keyframes circularHaloPulse {
-  0%, 100% {
-    box-shadow: 0 0 30px 4px rgba(171, 74, 255, 0.4), 0 0 60px 10px rgba(171, 74, 255, 0.15);
-    border-color: rgba(171, 74, 255, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 45px 8px rgba(171, 74, 255, 0.55), 0 0 80px 16px rgba(171, 74, 255, 0.2);
-    border-color: rgba(192, 132, 252, 0.85);
-  }
-}
-
-.circular-photo-glow {
-  animation: circularHaloPulse 4s ease-in-out infinite;
-  will-change: box-shadow, border-color;
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 90%);
 }
 
 /* --- Hero Rotating Role Letter Animations --- */
 @keyframes letterSlideInLeft {
   0% {
     opacity: 0;
-    transform: translate3d(-14px, 0, 0);
-    filter: blur(3px);
+    transform: translate3d(-10px, 0, 0);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 
@@ -263,39 +101,36 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(14px, 0, 0);
-    filter: blur(3px);
+    transform: translate3d(10px, 0, 0);
   }
 }
 
 .anim-letter-in {
   display: inline-block;
   opacity: 0;
-  animation: letterSlideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: letterSlideInLeft 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
 .anim-letter-out {
   display: inline-block;
   opacity: 1;
-  animation: letterSlideOutRight 0.3s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  animation: letterSlideOutRight 0.26s cubic-bezier(0.7, 0, 0.84, 0) forwards;
   will-change: transform, opacity;
 }
 
 .anim-cursor {
   display: inline-block;
-  width: 3px;
-  height: 1.15em;
+  width: 2.5px;
+  height: 1.05em;
   margin-left: 0.35rem;
   vertical-align: middle;
-  background: linear-gradient(to bottom, #AB4AFF, #38BDF8);
-  border-radius: 9999px;
-  box-shadow: 0 0 10px rgba(171, 74, 255, 0.6);
-  animation: cursorBlink 0.9s infinite ease-in-out;
+  background-color: #38BDF8;
+  border-radius: 2px;
+  animation: cursorBlink 0.95s infinite ease-in-out;
 }
 
 @keyframes cursorBlink {
@@ -304,5 +139,15 @@
   }
   50% {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-letter-in,
+  .anim-letter-out,
+  .anim-cursor {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
